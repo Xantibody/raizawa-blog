@@ -26,7 +26,7 @@ jobs:
       pull-requests: write
     steps:
       # 配布設定(wrangler.toml)だけ要る。ビルドはやり直さない
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # checksのbuildジョブが作ったものをそのまま配る。ここで組み直すと、
       # 検査したものと配ったものが別になる

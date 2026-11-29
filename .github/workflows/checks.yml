@@ -12,7 +12,7 @@ jobs:
     name: Format / Lint / Types
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with:
           cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -30,7 +30,7 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # 記事の更新日はgit logから引く。浅いcloneでは履歴が無くテストが落ちる
           fetch-depth: 0
@@ -45,7 +45,7 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # testと同じ理由。vite-plugin-git-timestampsが全記事の履歴を辿る
           fetch-depth: 0

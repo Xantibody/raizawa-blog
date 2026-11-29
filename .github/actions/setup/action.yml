@@ -9,7 +9,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: DeterminateSystems/nix-installer-action@v17
+    - uses: DeterminateSystems/nix-installer-action@v23
 
     - uses: cachix/cachix-action@v15
       with:

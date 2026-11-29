@@ -24,7 +24,7 @@
     "gray-matter-es": "^0.2.1",
     "hono": "^4.11.3",
     "honox": "^0.1.53",
-    "markdown-it": "^14.1.0",
+    "markdown-it": "^15.0.0",
     "markdown-it-anchor": "^10.0.0",
     "shiki": "^3.21.0",
     "tailwindcss": "^4.1.18"

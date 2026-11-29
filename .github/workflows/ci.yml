@@ -30,7 +30,7 @@ jobs:
 
       # checksのbuildジョブが作ったものをそのまま配る。ここで組み直すと、
       # 検査したものと配ったものが別になる
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/

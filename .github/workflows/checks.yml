@@ -18,8 +18,9 @@ jobs:
           cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - run: bun run format:check
+      # vite.config.tsのlintブロックがtypeCheckを有効にしているので、型検査もここで済む。
+      # `bun run typecheck`を並べると同じ検査が2回走る
       - run: bun run lint
-      - run: bun run typecheck
       # 使われていないexport・ファイル・依存。oxlintは1ファイルしか見ないので拾えない
       - run: bun run knip
 

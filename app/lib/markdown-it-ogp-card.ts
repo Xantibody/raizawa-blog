@@ -14,10 +14,10 @@ const extractUrlsWithPattern = (markdown: string, regex: RegExp): string[] => {
 };
 
 const detectStandaloneURLs = (markdown: string): string[] => {
-  const autolinkRegex = /^<(https?:\/\/[^\s>]+)>$/gm;
+  const autolinkRegex = /^<(https?:\/\/[^\s>]+)>$/gmu;
   const autolinkUrls = extractUrlsWithPattern(markdown, autolinkRegex);
 
-  const standaloneRegex = /^(https?:\/\/[^\s]+)$/gm;
+  const standaloneRegex = /^(https?:\/\/[^\s]+)$/gmu;
   const standaloneUrls = extractUrlsWithPattern(markdown, standaloneRegex);
 
   return [...new Set([...autolinkUrls, ...standaloneUrls])];
@@ -30,10 +30,10 @@ const replaceUrlsWithOGPCards = (
   let processedMarkdown = markdown;
   for (const { url, ogp } of ogpResults) {
     const ogpCard = generateOGPCard(ogp);
-    const escapedUrl = url.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+    const escapedUrl = url.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
     processedMarkdown = processedMarkdown
-      .replaceAll(new RegExp(`^<${escapedUrl}>$`, "gm"), ogpCard)
-      .replaceAll(new RegExp(`^${escapedUrl}$`, "gm"), ogpCard);
+      .replaceAll(new RegExp(`^<${escapedUrl}>$`, "gmu"), ogpCard)
+      .replaceAll(new RegExp(`^${escapedUrl}$`, "gmu"), ogpCard);
   }
   return processedMarkdown;
 };

@@ -46,7 +46,7 @@ const markdownFiles = import.meta.glob<string>("../posts/**/*.md", {
 
 // Extract slug from file path
 const getSlugFromPath = (path: string): string => {
-  const match = path.match(/\.\.\/posts\/(\d{4})\/(\d{2})\/(.+)\.md$/);
+  const match = /\.\.\/posts\/(\d{4})\/(\d{2})\/(.+)\.md$/u.exec(path);
   if (match === null) {
     throw new Error(`Invalid post path: ${path}`);
   }

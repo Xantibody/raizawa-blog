@@ -89,7 +89,7 @@ describe("markdown rendering", () => {
 // Find uppercase language identifiers in code blocks
 const findUppercaseLangIssues = (slug: string, content: string): string[] => {
   const issues: string[] = [];
-  const matches = content.matchAll(/```([A-Z][a-zA-Z]*)/g);
+  const matches = content.matchAll(/```([A-Z][a-zA-Z]*)/gu);
   for (const match of matches) {
     const lang = match[REGEX_CAPTURE_GROUP_INDEX];
     if (lang !== undefined && lang !== "") {

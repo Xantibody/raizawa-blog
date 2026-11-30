@@ -99,7 +99,8 @@ const parseBatchRecord = (
     return { body: undefined, nextOffset: contentStart };
   }
 
-  const size = Number.parseInt(header.slice(header.lastIndexOf(" ") + 1), 10);
+  const sizeText = header.slice(header.lastIndexOf(" ") + 1);
+  const size = Math.trunc(Number(sizeText));
   const content = stdout.subarray(contentStart, contentStart + size).toString("utf8");
   return { body: stripFrontmatter(content), nextOffset: contentStart + size + 1 };
 };
@@ -211,7 +212,7 @@ const collectTimestamps = (postsDir: string, ctx: CollectContext): Record<string
 
   const entries = histories.map(
     (history) =>
-      [history.file.replace(/\.md$/, ""), resolveUpdatedAt(history, bodies, ctx)] as const,
+      [history.file.replace(/\.md$/u, ""), resolveUpdatedAt(history, bodies, ctx)] as const,
   );
   return Object.fromEntries(entries);
 };

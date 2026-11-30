@@ -20,7 +20,7 @@ export default createRoute(
   }),
   (c) => {
     const pageParam = c.req.param("page");
-    const currentPage = Number.parseInt(pageParam ?? "1", 10);
+    const currentPage = Math.trunc(Number(pageParam ?? "1"));
     const totalPages = getTotalPages();
 
     if (Number.isNaN(currentPage) || currentPage < 1 || currentPage > totalPages) {

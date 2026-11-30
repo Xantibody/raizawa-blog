@@ -107,6 +107,27 @@ describe("markdown rendering", () => {
       expect(html).not.toContain('class="shiki');
     });
 
+    it("should turn a single newline into a line break", async () => {
+      const { html } = await renderMarkdown("line1\nline2");
+      expect(html).toMatch(/line1<br\s*\/?>\s*line2/u);
+    });
+
+    it("should pass raw HTML through", async () => {
+      const { html } = await renderMarkdown('<div class="note">raw</div>');
+      expect(html).toContain('<div class="note">raw</div>');
+    });
+
+    it("should render tables and strikethrough", async () => {
+      const { html } = await renderMarkdown("| a |\n|---|\n| 1 |\n\n~~gone~~");
+      expect(html).toContain("<table>");
+      expect(html).toMatch(/<(?:s|del)>gone<\/(?:s|del)>/u);
+    });
+
+    it("should leave bare URLs as text", async () => {
+      const { html } = await renderMarkdown("see https://example.com now");
+      expect(html).not.toContain("<a ");
+    });
+
     it("should handle markdown without any code blocks", async () => {
       const markdown = "# Title\n\nJust some text.";
       const { html } = await renderMarkdown(markdown);
@@ -121,6 +142,17 @@ describe("markdown rendering", () => {
       const markdown = "## Hello World";
       const { html } = await renderMarkdown(markdown);
       expect(html).toContain('id="hello-world"');
+    });
+
+    it("should keep an id given in the heading", async () => {
+      const { html, toc } = await renderMarkdown("## これはなに？ {#old-id}");
+      expect(html).toContain('id="old-id"');
+      expect(toc).toEqual([{ id: "old-id", level: 2, text: "これはなに？" }]);
+    });
+
+    it("should link each heading to itself", async () => {
+      const { html } = await renderMarkdown("## Hello World");
+      expect(html).toMatch(/<a [^>]*class="header-anchor"[^>]*href="#hello-world"/u);
     });
   });
 

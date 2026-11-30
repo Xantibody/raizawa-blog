@@ -16,7 +16,7 @@ tags:
 
 ## 前回の振り返り
 
-- <https://doc.rust-jp.rs/book-ja/ch09-02-recoverable-errors-with-result.html#%E3%82%A8%E3%83%A9%E3%83%BC%E5%A7%94%E8%AD%B2%E3%81%AE%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88-%E6%BC%94%E7%AE%97%E5%AD%90>
+- <https://doc.rust-jp.rs/book-ja/ch09-02-recoverable-errors-with-result.html#エラー委譲のショートカット-演算子>
 - 今ここを読む
 
 ## 今日読む場所
@@ -95,6 +95,6 @@ fn read_username_from_file() -> Result<String, io::Error> {
 - 詳細に書きたいときはmatchを細かく書いて処理を分けよう
 - Resultってよく考えられてるなーと再度感動
 
-## - 次ここから
+## - 次ここから {#--次ここから}
 
 - [コンパイラよりもプログラマがより情報を持っている場合](https://doc.rust-jp.rs/book-ja/ch09-03-to-panic-or-not-to-panic.html#%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%A9%E3%82%88%E3%82%8A%E3%82%82%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9E%E3%81%8C%E3%82%88%E3%82%8A%E6%83%85%E5%A0%B1%E3%82%92%E6%8C%81%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88)

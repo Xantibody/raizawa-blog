@@ -31,7 +31,7 @@ md.use(anchor, {
 let shikiInitialized = false;
 
 const getLangFromTokenInfo = (info: string): string => {
-  const [langPart] = info.split(/\s+/);
+  const [langPart] = info.split(/\s+/u);
   if (langPart !== undefined && langPart !== "") {
     return langPart;
   }

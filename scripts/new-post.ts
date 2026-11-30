@@ -56,7 +56,7 @@ const askSlug = async (rl: Interface): Promise<string> => {
   if (input.length === 0) {
     return defaultSlug;
   }
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input)) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(input)) {
     throw new Error("Slug must contain only lowercase alphanumeric characters and hyphens");
   }
   return input;
@@ -99,7 +99,7 @@ const parseArgs = (argv: string[], templates: string[]): PostRequest => {
 };
 
 const openInEditor = (filePath: string): void => {
-  const editor = process.env["EDITOR"] ?? "vi";
+  const editor = process.env.EDITOR ?? "vi";
   console.log(`\nOpening with ${editor}...`);
   execSync(`${editor} "${filePath}"`, { stdio: "inherit" });
 };

@@ -3,18 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build --mode client && vite build && pagefind --site dist",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "lint": "oxlint --type-check -c .oxlintrc.jsonc --type-aware .",
-    "lint:fix": "oxlint --type-check -c .oxlintrc.jsonc --type-aware . --fix",
-    "typecheck": "tsgo --noEmit",
+    "dev": "vp dev",
+    "build": "vp build --mode client && vp build && pagefind --site dist",
+    "preview": "vp preview",
+    "test": "vp test run",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "typecheck": "vp check --no-fmt --no-lint",
     "knip": "knip",
     "format": "nix fmt",
     "format:check": "nix fmt -- --fail-on-change",
     "new-post": "bun run scripts/new-post.ts",
-    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run knip && bun run test"
+    "verify": "bun run format:check && vp check --no-fmt && bun run knip && bun run test"
   },
   "dependencies": {
     "@shikijs/transformers": "^3.21.0",
@@ -31,9 +31,13 @@
   },
   "devDependencies": {
     "@hono/vite-ssg": "^0.3.2",
+    "@types/node": "^24",
     "knip": "^6.31.0",
     "pagefind": "^1.5.2",
-    "vite": "^7.3.1",
-    "vitest": "^4.0.16"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   }
 }

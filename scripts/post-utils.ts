@@ -1,11 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
 const PAD_WIDTH = 2;
 
-// Bun独自のimport.meta.dirはTSの型にない。同じ値をESM標準のURLから得る
-const SCRIPTS_DIR = fileURLToPath(new URL(".", import.meta.url));
+// Bun独自のimport.meta.dirはTSの型にない。NodeとBunの両方にあるimport.meta.dirnameを使う
+const SCRIPTS_DIR = import.meta.dirname;
 const POSTS_DIR = join(SCRIPTS_DIR, "../app/posts");
 const TEMPLATES_DIR = join(SCRIPTS_DIR, "templates");
 
@@ -37,8 +36,8 @@ const formatCreatedAt = (now: Date): string => {
 
 const processTemplate = (content: string, title: string): string =>
   content
-    .replace(/^title:.*$/m, `title: ${title}`)
-    .replace(/^createdAt:.*$/m, `createdAt: ${formatCreatedAt(new Date())}`);
+    .replace(/^title:.*$/mu, `title: ${title}`)
+    .replace(/^createdAt:.*$/mu, `createdAt: ${formatCreatedAt(new Date())}`);
 
 const readTemplate = (templateFile: string): string => {
   const templatePath = join(TEMPLATES_DIR, templateFile);

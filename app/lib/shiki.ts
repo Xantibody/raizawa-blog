@@ -22,7 +22,7 @@ const extractTitle = (meta: string | undefined): string | undefined => {
   if (meta === undefined || meta === "") {
     return undefined;
   }
-  const match = meta.match(/title=["']([^"']+)["']/);
+  const match = /title=["']([^"']+)["']/u.exec(meta);
   return match?.[REGEX_CAPTURE_GROUP_INDEX];
 };
 

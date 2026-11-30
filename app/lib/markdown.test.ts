@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { renderMarkdown } from "./markdown";
 
 const EXPECTED_LINE_COUNT = 3;
@@ -54,7 +54,7 @@ describe("markdown rendering", () => {
       const markdown = "```rust\nlet x = 1;\nlet y = 2;\nlet z = 3;\n```";
       const { html } = await renderMarkdown(markdown);
       // Each line creates a span.line element
-      const lineCount = (html.match(/class="line"/g) ?? []).length;
+      const lineCount = (html.match(/class="line"/gu) ?? []).length;
       expect(lineCount).toBeGreaterThanOrEqual(EXPECTED_LINE_COUNT);
     });
   });

@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "./config";
 import { getAllPosts } from "./posts";
+
 const MAX_FEED_ITEMS = 20;
 
 const escapeXml = (str: string): string =>
@@ -80,7 +81,7 @@ describe("RSS feed", () => {
     const posts = getAllPosts();
     const xml = generateRssFeed(posts);
 
-    const itemCount = (xml.match(/<item>/g) ?? []).length;
+    const itemCount = (xml.match(/<item>/gu) ?? []).length;
     expect(itemCount).toBeLessThanOrEqual(MAX_FEED_ITEMS);
   });
 

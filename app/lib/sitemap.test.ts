@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { SITE_URL } from "./config";
 import { getAllPosts, getCategories, getTags, getTotalPages } from "./posts";
 import type { PostMeta } from "./posts";

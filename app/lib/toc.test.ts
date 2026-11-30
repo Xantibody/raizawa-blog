@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { shouldShowToc } from "../components/toc";
 import type { TocItem } from "./toc";
 

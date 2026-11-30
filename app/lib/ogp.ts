@@ -29,7 +29,7 @@ const REGEX_CAPTURE_GROUP_INDEX = 1;
 // Extract content from meta tags using regex
 const extractMetaContent = (html: string, patterns: string[]): string | undefined => {
   for (const pattern of patterns) {
-    const regex = new RegExp(`<meta[^>]*${pattern}[^>]*content=["']([^"']+)["']`, "i");
+    const regex = new RegExp(`<meta[^>]*${pattern}[^>]*content=["']([^"']+)["']`, "iu");
     const match = html.match(regex);
     if (match !== null) {
       return match[REGEX_CAPTURE_GROUP_INDEX];
@@ -74,7 +74,7 @@ const fetchPageHTML = async (url: string): Promise<string> => {
 const extractOGPFromHTML = (html: string, url: string): OGPData => {
   const title =
     extractMetaContent(html, ['property="og:title"', 'name="twitter:title"']) ??
-    html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[REGEX_CAPTURE_GROUP_INDEX];
+    /<title[^>]*>([^<]+)<\/title>/iu.exec(html)?.[REGEX_CAPTURE_GROUP_INDEX];
 
   const description = extractMetaContent(html, [
     'property="og:description"',

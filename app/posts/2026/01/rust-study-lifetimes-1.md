@@ -94,4 +94,4 @@ To learn more, run the command again with --verbose.
 - ライフタイムの復習をした
 - 記述方法は忘れていたが、理解はしていた
   - 次は本格的なライフタイム
-    - <https://doc.rust-jp.rs/book-ja/ch10-03-lifetime-syntax.html#%E9%96%A2%E6%95%B0%E3%81%AE%E3%82%B8%E3%82%A7%E3%83%8D%E3%83%AA%E3%83%83%E3%82%AF%E3%81%AA%E3%83%A9%E3%82%A4%E3%83%95%E3%82%BF%E3%82%A4%E3%83%A0>
+    - <https://doc.rust-jp.rs/book-ja/ch10-03-lifetime-syntax.html#関数のジェネリックなライフタイム>

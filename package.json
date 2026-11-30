@@ -28,7 +28,7 @@
     "shiki": "^3.21.0",
     "tailwindcss": "^4.1.18",
     "unified": "11.0.5",
-    "unist-util-visit": "5.0.0"
+    "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
     "@hono/vite-ssg": "^0.3.2",

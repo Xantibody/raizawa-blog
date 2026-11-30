@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "./config";
 
 // Robots.txt generation logic

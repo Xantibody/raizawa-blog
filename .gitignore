@@ -56,3 +56,4 @@ profiles/
 
 # 参照資料・PoC(コミットしない)
 sample/
+.vitest/

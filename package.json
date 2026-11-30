@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build --mode client && vite build && pagefind --site dist",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "lint": "oxlint --type-check -c .oxlintrc.jsonc --type-aware .",
-    "lint:fix": "oxlint --type-check -c .oxlintrc.jsonc --type-aware . --fix",
+    "dev": "vp dev",
+    "build": "vp build --mode client && vp build && pagefind --site dist",
+    "preview": "vp preview",
+    "test": "vp test run",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
     "typecheck": "tsgo --noEmit",
     "knip": "knip",
     "format": "nix fmt",
@@ -34,7 +34,10 @@
     "@types/node": "^24",
     "knip": "^6.31.0",
     "pagefind": "^1.5.2",
-    "vite": "^7.3.1",
-    "vitest": "^4.0.16"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   }
 }

@@ -298,7 +298,8 @@ export default defineConfig(({ mode }) => {
   // So the lint and fmt blocks only take effect in this branch
   return {
     lint,
-    fmt: {},
+    // Posts are prose checked by textlint; an oxfmt upgrade must not rewrite 100+ articles
+    fmt: { ignorePatterns: ["app/posts/**"] },
     build: {
       emptyOutDir: false,
     },

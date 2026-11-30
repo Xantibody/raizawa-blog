@@ -46,9 +46,6 @@
           name = "raizawa-blog-toolchain";
           paths = with pkgs; [
             bun
-            oxlint
-            oxfmt
-            typescript-go
             nodejs-slim_24
             mdsf
             rustfmt
@@ -111,7 +108,33 @@
               "design_handoff_paper_blog/**"
             ];
             programs.nixfmt.enable = true;
-            programs.oxfmt.enable = true;
+            # JS/TS/CSS/JSON/YAML/Markdownはプロジェクトのvite-plusが持つoxfmtに任せる。
+            # nixpkgsのoxfmtはvite.config.tsのfmtブロック(記事の除外など)を読まないので、
+            # ここで別の版を呼ぶと`vp check`と結果が食い違う。bun installの後でしか動かない
+            settings.formatter.vp-fmt = {
+              command = "${pkgs.bash}/bin/bash";
+              options = [
+                "-euc"
+                ''
+                  exec ./node_modules/.bin/vp fmt --no-error-on-unmatched-pattern "$@"
+                ''
+                "--"
+              ];
+              includes = [
+                "*.css"
+                "*.html"
+                "*.js"
+                "*.json"
+                "*.jsonc"
+                "*.jsx"
+                "*.md"
+                "*.mjs"
+                "*.ts"
+                "*.tsx"
+                "*.yaml"
+                "*.yml"
+              ];
+            };
             settings.formatter.mdsf = {
               command = "${pkgs.bash}/bin/bash";
               options = [

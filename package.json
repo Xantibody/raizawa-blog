@@ -9,12 +9,12 @@
     "test": "vp test run",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
-    "typecheck": "tsgo --noEmit",
+    "typecheck": "vp check --no-fmt --no-lint",
     "knip": "knip",
     "format": "nix fmt",
     "format:check": "nix fmt -- --fail-on-change",
     "new-post": "bun run scripts/new-post.ts",
-    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run knip && bun run test"
+    "verify": "bun run format:check && vp check --no-fmt && bun run knip && bun run test"
   },
   "dependencies": {
     "@shikijs/transformers": "^3.21.0",

@@ -1,11 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # agent-browser は手元の道具だが、これが入った時期の nixpkgs は oxlint 1.75 を持つ。
-    # その oxlint は同梱の tsgolint と噛み合わず、`--type-aware` で
-    # `panic: unknown rule: ...` を出して検査ごと落ちる(1.42 では 0 errors で通る)。
-    # 検査の道具立てを巻き添えにしたくないので、agent-browser だけ別の pin から採る
-    nixpkgs-agent-browser.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
     treefmt-nix.url = "github:numtide/treefmt-nix";
   };
@@ -13,7 +8,6 @@
   outputs =
     {
       nixpkgs,
-      nixpkgs-agent-browser,
       systems,
       treefmt-nix,
       ...
@@ -30,9 +24,6 @@
               inherit system;
               overlays = [
                 (import ./nix/textlint-jtf-style.nix)
-                (_final: _prev: {
-                  inherit (nixpkgs-agent-browser.legacyPackages.${system}) agent-browser;
-                })
               ];
             }
           )
@@ -91,6 +82,15 @@
           };
         };
 
+      # AIDEV-NOTE: mdsfはrustfmtに`--edition 2024`を渡し、style edition 2024は短いif/elseを
+      # 1行に畳む。記事のコードは書いた形のまま残したいので2021に固定する。
+      # 記事の外に置いたrustfmt.tomlは、mdsfが一時ファイルで整形するため読まれない
+      postRustfmt =
+        pkgs:
+        pkgs.writeShellScriptBin "rustfmt" ''
+          exec ${pkgs.rustfmt}/bin/rustfmt --style-edition 2021 "$@"
+        '';
+
       # mdsfはコードブロックを各言語のフォーマッタへ渡すので、
       # rustfmtとshfmtがPATHに居ないと黙って素通りする
       treefmt =
@@ -140,7 +140,7 @@
               options = [
                 "-euc"
                 ''
-                  export PATH=${pkgs.rustfmt}/bin:${pkgs.shfmt}/bin:$PATH
+                  export PATH=${postRustfmt pkgs}/bin:${pkgs.shfmt}/bin:$PATH
                   ${lib.getExe pkgs.mdsf} format "$@"
                 ''
                 "--"

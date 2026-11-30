@@ -60,17 +60,19 @@ html {
 
 /* Article content styles */
 @layer components {
+  /* Padding, not margin: the gap around a heading adds to its neighbours' margins
+     instead of collapsing into them, as it did when headings sat in a flex wrapper */
   .prose-article h1 {
-    @apply text-phi-3xl font-bold mt-phi-6 mb-phi-4;
+    @apply text-phi-3xl font-bold pt-phi-6 pb-phi-4;
   }
   .prose-article h2 {
-    @apply text-phi-2xl font-bold mt-phi-5 mb-phi-3;
+    @apply text-phi-2xl font-bold pt-phi-5 pb-phi-3;
   }
   .prose-article h3 {
-    @apply text-phi-xl font-bold mt-phi-4 mb-phi-2;
+    @apply text-phi-xl font-bold pt-phi-4 pb-phi-2;
   }
   .prose-article h4 {
-    @apply text-phi-lg font-bold mt-phi-3 mb-phi-2;
+    @apply text-phi-lg font-bold pt-phi-3 pb-phi-2;
   }
 
   .prose-article blockquote {
@@ -109,16 +111,12 @@ html {
     @apply bg-base-200 px-phi-2 py-phi-1 rounded text-sm font-mono text-error;
   }
 
-  .prose-article .heading-wrapper {
-    display: flex;
-    align-items: baseline;
-  }
-  .prose-article .heading-wrapper .header-anchor {
+  .prose-article .header-anchor {
     @apply ml-2 text-base-content/30 no-underline;
     opacity: 0;
     transition: opacity 0.2s;
   }
-  .prose-article .heading-wrapper:hover .header-anchor,
+  .prose-article :is(h1, h2, h3, h4, h5, h6):hover .header-anchor,
   .prose-article .header-anchor:focus {
     opacity: 1;
   }

@@ -191,9 +191,9 @@ const lint: OxlintConfig = {
     // Sort imports - ignore declaration sort to avoid conflicts with syntax ordering
     "sort-imports": ["error", { ignoreDeclarationSort: true }],
     // Allow PascalCase library functions that aren't constructors
-    "new-cap": ["error", { capIsNewExceptions: ["MarkdownIt", "Shiki"] }],
+    "new-cap": ["error", { capIsNewExceptions: ["Shiki"] }],
     // Allow common short identifiers
-    "id-length": ["error", { exceptions: ["c", "md"] }],
+    "id-length": ["error", { exceptions: ["c"] }],
     // Added by `vp migrate`: keep vitest/vite imports pointing at vite-plus
     "vite-plus/prefer-vite-plus-imports": "error",
   },
@@ -303,6 +303,10 @@ export default defineConfig(({ mode }) => {
     build: {
       emptyOutDir: false,
     },
+    // AIDEV-NOTE: honox inlines every dependency into the SSG module runner, which has no
+    // `require`. The Markdown parser is a native addon and unified pulls in CommonJS `extend`,
+    // So both are left for Node to load
+    ssr: { external: ["@ox-content/napi", "unified"] },
     plugins: lazyPlugins(() => [
       tailwindcss(),
       gitTimestampsPlugin(resolve(import.meta.dirname, "app/posts")),

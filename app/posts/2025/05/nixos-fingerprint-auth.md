@@ -65,7 +65,7 @@ sudo fprintd-enroll
 
 全部動かず。。。意味わからん。。。
 
-## sudo fprintdのsudo怪しくね?
+## sudo fprintdのsudo怪しくね? {#sudo-fprintdのsudo怪しくね?}
 
 今さらだが`sudo`怪しいなって思った  
 そもそもsudo使ったら登録ユーザー違うのになると仮説をたてて調査

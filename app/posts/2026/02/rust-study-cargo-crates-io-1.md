@@ -41,7 +41,7 @@ $ cargo build --release
 - `[profile.release]`をtomlに定義する必要があるんやな
 - まあ、ほかの言語でもあるやつ
 
-#### Crates.ioにクレートを公開する
+#### Crates.ioにクレートを公開する {#crates.ioにクレートを公開する}
 
 - 気になるやつきた
 
@@ -85,7 +85,7 @@ https://doc.rust-jp.rs/book-ja/ch14-02-publishing-to-crates-io.html
 - あとはtestとかbuildに`-p`でパッケージ名を渡せば各々実行できるっぽい
   - 引数なしは全体
 
-#### cargo installでCrates.ioからバイナリをインストールする
+#### cargo installでCrates.ioからバイナリをインストールする {#cargo-installでcrates.ioからバイナリをインストールする}
 
 > 独自の設定を何も行なっていなければ、このディレクトリは、$HOME/.cargo/binになります。
 

@@ -1,6 +1,5 @@
-import { createRoute } from "honox/factory";
+import { defineHandler } from "void";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../lib/config";
-import { HTTP_OK } from "../lib/http";
 import { getAllPosts } from "../lib/posts";
 
 const MAX_FEED_ITEMS = 20;
@@ -13,7 +12,7 @@ const escapeXml = (str: string): string =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 
-export default createRoute((c) => {
+export const GET = defineHandler((c) => {
   const posts = getAllPosts();
 
   const items = posts
@@ -42,7 +41,6 @@ ${items}
   </channel>
 </rss>`;
 
-  return c.body(xml, HTTP_OK, {
-    "Content-Type": "application/rss+xml; charset=utf-8",
-  });
+  c.header("Content-Type", "application/rss+xml; charset=utf-8");
+  return c.body(xml);
 });

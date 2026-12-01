@@ -17,7 +17,7 @@
 
 インライン JS の 3 箇所は次の通り。増やすなら、これと同じ「無くても記事は読める」という条件を満たすこと。
 
-- `app/components/layout.tsx` — スクロールでヘッダーを退ける
+- `app/pages/layout.tsx` — スクロールでヘッダーを退ける
 - `app/components/post-detail.tsx` — コードブロックの Copy ボタン
 - `app/components/toc.tsx` — 目次の現在地表示
 
@@ -26,7 +26,7 @@
 
 ### 島を建てない
 
-HonoX は islands architecture を持っているが、`app/islands/` は存在しない。作れば必ず JS が配られる。ブログに動く部品は要らないので使っていない。
+Void は islands architecture を持っているが、ページ（`*.island.tsx`）は島を 1 つも読み込んでいない。`with { island: ... }` で読み込めば必ず JS が配られる。ブログに動く部品は要らないので使っていない。ページは React で書いているが、React が動くのはビルド時だけで、ブラウザには HTML しか届かない。
 
 ## 2. 全部ビルド時に済ませる
 
@@ -39,14 +39,11 @@ HonoX は islands architecture を持っているが、`app/islands/` は存在�
 
 Cloudflare Workers に置いてはいるが、やっているのは静的ファイルの配信だけ。動的な処理は無い。
 
-> [!NOTE]
-> ビルドが 2 段階なのは HonoX と外部 CSS の組み合わせによる制約。理由は `vite.config.ts` の冒頭に書いてある。
-
 ## 3. 道具は増やさない
 
 2026 年時点で、CSS の道具として Tailwind CSS と daisyUI を使っている。これは JS 界隈の人気ランキング上位そのものであって、乗り換える先が無い。
 
-コンポーネントライブラリ（shadcn/ui、Base UI など）は**使えない**。全てランタイム JS を要求し、多くは React に依存する。このブログは `hono/jsx` なので動かないし、動いたとしても第 1 節が壊れる。
+コンポーネントライブラリ（shadcn/ui、Base UI など）は**使えない**。全てランタイム JS を要求する。ページは React で書いているが島にしない限りブラウザでは動かないので、入れても動かないし、島にして動かせば第 1 節が壊れる。
 
 フレームワークの乗り換えも考えていない。React も Svelte も htmx も、目指している先は「サーバーが返す HTML」であり、ここは既にそこに到達している。
 

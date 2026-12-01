@@ -1,4 +1,4 @@
-import type { FC } from "hono/jsx";
+import type { FC } from "react";
 
 interface Crumb {
   href: string;
@@ -12,11 +12,11 @@ interface Crumb {
 // ヘッダーと重複していたため b903439 で消えた。ここではトップを入れず、
 // 現在地の表示に用途を絞る。stickyにもしない。
 const Breadcrumbs: FC<{ items: Crumb[] }> = ({ items }) => (
-  <nav class="breadcrumbs text-sm mb-phi-3">
+  <nav className="breadcrumbs text-sm mb-phi-3">
     <ul>
       {items.map((item) => (
         <li key={item.href}>
-          <a href={item.href} class="link link-hover">
+          <a href={item.href} className="link link-hover">
             {item.label}
           </a>
         </li>

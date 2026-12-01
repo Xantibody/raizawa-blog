@@ -1,4 +1,4 @@
-import type { Child, FC } from "hono/jsx";
+import type { FC, ReactNode } from "react";
 import type { TocItem } from "../lib/toc";
 
 const MIN_TOC_ITEMS = 2;
@@ -39,12 +39,12 @@ const indentClass = (level: number): string => {
 
 const TocList: FC<{ items: TocItem[] }> = ({ items }) => (
   <nav>
-    <ul class="menu menu-sm">
+    <ul className="menu menu-sm">
       {items
         .filter((item) => item.level >= H2_LEVEL)
         .map((item) => (
-          <li class={indentClass(item.level)} key={item.id}>
-            <a href={`#${item.id}`} class="toc-link">
+          <li className={indentClass(item.level)} key={item.id}>
+            <a href={`#${item.id}`} className="toc-link">
               {item.text}
             </a>
           </li>
@@ -55,9 +55,9 @@ const TocList: FC<{ items: TocItem[] }> = ({ items }) => (
 
 // 目次は補助動線。本文より弱く見せたいので影ではなく罫線で囲む。
 const MobileToc: FC<{ items: TocItem[] }> = ({ items }) => (
-  <details class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-lg mb-phi-5 lg:hidden">
-    <summary class="collapse-title font-bold">目次</summary>
-    <div class="collapse-content">
+  <details className="collapse collapse-arrow bg-base-100 border border-base-300 rounded-lg mb-phi-5 lg:hidden">
+    <summary className="collapse-title font-bold">目次</summary>
+    <div className="collapse-content">
       <TocList items={items} />
     </div>
   </details>
@@ -65,22 +65,26 @@ const MobileToc: FC<{ items: TocItem[] }> = ({ items }) => (
 
 const TOC_DRAWER_ID = "toc-drawer";
 
-const TocLayout: FC<{ items: TocItem[]; children: Child }> = ({ items, children }) => {
+const TocLayout: FC<{ items: TocItem[]; children: ReactNode }> = ({ items, children }) => {
   if (!shouldShowToc(items)) {
     return <>{children}</>;
   }
   return (
     <>
-      <div class="drawer drawer-end lg:drawer-open">
-        <input id={TOC_DRAWER_ID} type="checkbox" class="drawer-toggle" />
-        <div class="drawer-content">
+      <div className="drawer drawer-end lg:drawer-open">
+        <input id={TOC_DRAWER_ID} type="checkbox" className="drawer-toggle" />
+        <div className="drawer-content">
           <MobileToc items={items} />
           {children}
         </div>
-        <div class="drawer-side z-30">
-          <label for={TOC_DRAWER_ID} aria-label="close table of contents" class="drawer-overlay" />
-          <div class="bg-base-200 min-h-full w-60 p-phi-4">
-            <h2 class="font-bold mb-phi-3 text-sm">目次</h2>
+        <div className="drawer-side z-30">
+          <label
+            htmlFor={TOC_DRAWER_ID}
+            aria-label="close table of contents"
+            className="drawer-overlay"
+          />
+          <div className="bg-base-200 min-h-full w-60 p-phi-4">
+            <h2 className="font-bold mb-phi-3 text-sm">目次</h2>
             <TocList items={items} />
           </div>
         </div>

@@ -1,4 +1,6 @@
 @import "tailwindcss" source("../app");
+/* <body> のクラスは void.config.ts の head.bodyAttrs に書いてあり、app/ の外にある */
+@source "../void.config.ts";
 /* 組み込みの light/dark は使っていなかったので出力ごと止める。
    retro は生成りの地に濃い文字で、長文を読むのに向く */
 @plugin "daisyui" {

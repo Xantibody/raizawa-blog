@@ -1,9 +1,8 @@
-import { createRoute } from "honox/factory";
+import { defineHandler } from "void";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../lib/config";
-import { HTTP_OK } from "../lib/http";
 import { getAllPosts } from "../lib/posts";
 
-export default createRoute((c) => {
+export const GET = defineHandler((c) => {
   const posts = getAllPosts();
 
   const lines = [
@@ -25,7 +24,5 @@ export default createRoute((c) => {
 
   lines.push("");
 
-  return c.body(lines.join("\n"), HTTP_OK, {
-    "Content-Type": "text/plain; charset=utf-8",
-  });
+  return c.text(lines.join("\n"));
 });

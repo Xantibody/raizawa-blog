@@ -7,9 +7,9 @@ https://r-aizawa.com
 
 ## Tech Stack
 
-- [HonoX](https://github.com/honojs/honox) - Full-stack framework
-- [Hono](https://hono.dev/) - Web framework
-- [Cloudflare Workers](https://workers.cloudflare.com/) - Runtime
+- [Void](https://github.com/voidzero-dev/void) - Framework (static output, island pages without islands)
+- [React](https://react.dev/) - Page components, rendered to HTML at build time only
+- [Cloudflare Workers](https://workers.cloudflare.com/) - Static assets hosting (`dist/client`)
 - [Vite](https://vite.dev/) - Build tool
 - [Tailwind CSS](https://tailwindcss.com/) - CSS framework
 - [DaisyUI](https://daisyui.com/) - Component library

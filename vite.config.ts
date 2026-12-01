@@ -200,15 +200,21 @@ const lint: OxlintConfig = {
   overrides: [
     {
       // Void file-based pages need a default-exported component, and the layout is found the same way.
-      // Tool config files (vite, void, knip) are loaded the same way by their loaders
-      files: ["app/pages/**", "vite.config.ts", "void.config.ts", "knip.config.ts"],
+      // Tool config files (vite, void, cf, knip) are loaded the same way by their loaders
+      files: [
+        "app/pages/**",
+        "vite.config.ts",
+        "void.config.ts",
+        "cloudflare.config.ts",
+        "knip.config.ts",
+      ],
       rules: { "import/no-default-export": "off" },
     },
     {
       // Config object keys follow each tool's documented order (build, plugins, entry, project).
       // Alphabetising them makes the file harder to check against the upstream docs.
       // The lint block below is the former .oxlintrc.jsonc, so this file is long by nature
-      files: ["vite.config.ts", "void.config.ts", "knip.config.ts"],
+      files: ["vite.config.ts", "void.config.ts", "cloudflare.config.ts", "knip.config.ts"],
       rules: { "sort-keys": "off", "max-lines": "off" },
     },
     {

@@ -1,4 +1,4 @@
-import type { FC } from "hono/jsx";
+import type { FC } from "react";
 import { isSameDay, toLocalDate } from "../lib/date";
 
 const UpdatedAt: FC<{

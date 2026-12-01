@@ -41,8 +41,10 @@ hugo.linux
 .textlintrc
 .direnv/
 
-# HonoX / Vite
+# Void / Vite
 .vite/
+.void/
+.void-wrangler.jsonc
 *.local
 
 # Generated posts data

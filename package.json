@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "vp build --mode client && vp build && pagefind --site dist",
+    "postinstall": "void prepare",
+    "build": "vp build && rm dist/client/404.html && pagefind --site dist/client",
     "preview": "vp preview",
     "test": "vp test run",
     "lint": "vp lint",
@@ -17,25 +18,28 @@
     "verify": "bun run format:check && vp check --no-fmt && bun run knip && bun run test"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.11",
     "@ox-content/napi": "3.10.2",
     "@shikijs/transformers": "^3.21.0",
     "@tailwindcss/vite": "^4.1.18",
+    "@void/react": "1.12.2",
     "daisyui": "^5.5.18",
     "gray-matter-es": "^0.2.1",
-    "hono": "^4.11.3",
-    "honox": "^0.1.53",
     "mdast-util-compact": "5.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "remark-breaks": "4.0.0",
     "remark-link-card-plus": "0.9.1",
     "shiki": "^3.21.0",
     "tailwindcss": "^4.1.18",
     "unified": "11.0.5",
-    "unist-util-visit": "5.2.0"
+    "unist-util-visit": "5.2.0",
+    "void": "1.12.2"
   },
   "devDependencies": {
-    "@hono/vite-ssg": "^0.3.2",
     "@types/mdast": "4.0.4",
     "@types/node": "^24",
+    "@types/react": "19.3.3",
     "@types/unist": "3.0.3",
     "knip": "^6.31.0",
     "pagefind": "^1.5.2",

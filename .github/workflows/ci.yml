@@ -33,7 +33,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: dist
-          path: dist/
+          path: dist/client/
 
       # wrangler-actionはbun.lockを見てbunで動こうとするが、このジョブに
       # bunは要らない(ビルドはchecks側で済んでいる)。wranglerはプロジェクトの

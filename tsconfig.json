@@ -1,4 +1,6 @@
 {
+  // Route and page param types that `void prepare` generates (run on `bun install`)
+  "extends": "./.void/tsconfig.json",
   "compilerOptions": {
     // Environment setup & latest features
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
@@ -6,7 +8,6 @@
     "module": "ESNext",
     "moduleDetection": "force",
     "jsx": "react-jsx",
-    "jsxImportSource": "hono/jsx",
     "allowJs": true,
 
     // Bundler mode
@@ -29,5 +30,5 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["app/**/*", "scripts/**/*", "test/**/*", "vite.config.ts"]
+  "include": ["app/**/*", "scripts/**/*", "test/**/*", "vite.config.ts", "void.config.ts"]
 }

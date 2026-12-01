@@ -1,13 +1,11 @@
 import { resolve } from "node:path";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import type { OxlintConfig } from "vite-plus/lint";
-import { defaultExtensionMap } from "hono/ssg";
-import honox from "honox/vite";
-import ssg from "@hono/vite-ssg";
 import tailwindcss from "@tailwindcss/vite";
+import { voidReact } from "@void/react/plugin";
+import { voidPlugin } from "void";
+import { emitRoutesPlugin } from "./app/lib/vite-plugin-emit-routes";
 import { gitTimestampsPlugin } from "./app/lib/vite-plugin-git-timestamps";
-
-const entry = "./app/server.ts";
 
 // Moved from .oxlintrc.jsonc by `vp migrate`. Comments are carried over by hand
 const lint: OxlintConfig = {
@@ -22,7 +20,7 @@ const lint: OxlintConfig = {
   ignorePatterns: [
     "dist",
     "node_modules",
-    ".honox",
+    ".void",
     ".direnv",
     "*.log",
     "/nix/store/**",
@@ -65,10 +63,10 @@ const lint: OxlintConfig = {
     // ===================
     // One declaration per statement is the house style (329 sites); combining them hurts diffs
     "one-var": "off",
-    // Library types (Hono Context, MarkdownIt, Vite plugin hooks) are not deeply readonly.
+    // Library types (Hono Context, Vite plugin hooks, React props) are not deeply readonly.
     // The rule cannot be satisfied for them without casting (126 sites)
     "typescript/prefer-readonly-parameter-types": "off",
-    // HonoX routes reach components and lib through `../`; there is no path alias to use instead
+    // Pages and routes reach components and lib through `../`; there is no path alias to use instead
     "import/no-relative-parent-imports": "off",
     // Everything here runs in Node at build time (SSG, Vite plugin, scripts)
     "import/no-nodejs-modules": "off",
@@ -176,6 +174,8 @@ const lint: OxlintConfig = {
     "import/no-duplicates": "error",
     "import/no-mutable-exports": "error",
     "import/no-named-default": "error",
+    // Void links the stylesheet that the layout imports for its side effect
+    "import/no-unassigned-import": ["error", { allow: ["**/*.css"] }],
     // Allow named exports (common pattern for multi-function modules)
     "import/no-named-export": "off",
     // ===================
@@ -199,39 +199,22 @@ const lint: OxlintConfig = {
   },
   overrides: [
     {
-      // HonoX file-based routing requires default exports in routes and the server entry.
-      // Tool config files (vite, knip) are loaded the same way by their loaders
-      files: ["app/routes/**", "app/server.ts", "vite.config.ts", "knip.config.ts"],
+      // Void file-based pages need a default-exported component, and the layout is found the same way.
+      // Tool config files (vite, void, knip) are loaded the same way by their loaders
+      files: ["app/pages/**", "vite.config.ts", "void.config.ts", "knip.config.ts"],
       rules: { "import/no-default-export": "off" },
     },
     {
       // Config object keys follow each tool's documented order (build, plugins, entry, project).
       // Alphabetising them makes the file harder to check against the upstream docs.
       // The lint block below is the former .oxlintrc.jsonc, so this file is long by nature
-      files: ["vite.config.ts", "knip.config.ts"],
+      files: ["vite.config.ts", "void.config.ts", "knip.config.ts"],
       rules: { "sort-keys": "off", "max-lines": "off" },
     },
     {
       // Ambient declaration files have no imports/exports by nature
       files: ["**/*.d.ts"],
       rules: { "import/unambiguous": "off" },
-    },
-    {
-      // The hono/jsx element type includes Promise<HtmlEscapedString>, so these rules
-      // Would force every JSX component to be async and change render semantics
-      files: ["**/*.tsx"],
-      rules: {
-        "typescript/promise-function-async": "off",
-        "typescript/return-await": "off",
-      },
-    },
-    {
-      // HonoX server entry point has type inference issues with createApp
-      files: ["app/server.ts"],
-      rules: {
-        "typescript/no-unsafe-assignment": "off",
-        "typescript/no-unsafe-argument": "off",
-      },
     },
     {
       // Relaxed rules for test files
@@ -273,54 +256,18 @@ const lint: OxlintConfig = {
   jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
 };
 
-// HonoX SSG requires a 2-stage build when using external CSS files:
-// 1. `vp build --mode client` - Build CSS assets and generate manifest
-// 2. `vp build` - SSG build that resolves CSS paths from manifest
-// See: https://github.com/honojs/honox#using-tailwind-css
-export default defineConfig(({ mode }) => {
-  // Stage 1: Client build for CSS assets
-  if (mode === "client") {
-    return {
-      build: {
-        rollupOptions: {
-          input: ["./app/style.css"],
-          output: {
-            assetFileNames: "static/[name]-[hash].[ext]",
-          },
-        },
-        emptyOutDir: false,
-        manifest: true,
-      },
-      plugins: lazyPlugins(() => [tailwindcss()]),
-    };
-  }
-  // AIDEV-NOTE: vp check / lint / fmt resolve this config without `--mode client`,
-  // So the lint and fmt blocks only take effect in this branch
-  return {
-    lint,
-    // Posts are prose checked by textlint; an oxfmt upgrade must not rewrite 100+ articles
-    fmt: { ignorePatterns: ["app/posts/**"] },
-    build: {
-      emptyOutDir: false,
-    },
-    // AIDEV-NOTE: honox inlines every dependency into the SSG module runner, which has no
-    // `require`. The Markdown parser is a native addon, and unified and the link card plugin
-    // Pull in CommonJS packages, so these are left for Node to load
-    ssr: { external: ["@ox-content/napi", "remark-link-card-plus", "unified"] },
-    plugins: lazyPlugins(() => [
-      tailwindcss(),
-      gitTimestampsPlugin(resolve(import.meta.dirname, "app/posts")),
-      honox(),
-      ssg({
-        entry,
-        extensionMap: {
-          "application/rss+xml": "xml",
-          ...defaultExtensionMap,
-        },
-      }),
-    ]),
-    test: {
-      exclude: ["**/node_modules/**", "**/.direnv/**"],
-    },
-  };
+export default defineConfig({
+  lint,
+  // Posts are prose checked by textlint; an oxfmt upgrade must not rewrite 100+ articles
+  fmt: { ignorePatterns: ["app/posts/**"] },
+  plugins: lazyPlugins(() => [
+    voidPlugin(),
+    voidReact(),
+    tailwindcss(),
+    gitTimestampsPlugin(resolve(import.meta.dirname, "app/posts")),
+    emitRoutesPlugin(["/feed.xml", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/robots.txt"]),
+  ]),
+  test: {
+    exclude: ["**/node_modules/**", "**/.direnv/**"],
+  },
 });

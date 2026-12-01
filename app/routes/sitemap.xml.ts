@@ -1,6 +1,5 @@
-import { createRoute } from "honox/factory";
+import { defineHandler } from "void";
 import { SITE_URL } from "../lib/config";
-import { HTTP_OK } from "../lib/http";
 import { getAllPosts, getCategories, getTags, getTotalPages } from "../lib/posts";
 import type { PostMeta } from "../lib/posts";
 
@@ -64,7 +63,7 @@ const buildTagUrls = (tags: string[]): string[] =>
   </url>`,
   );
 
-export default createRoute((c) => {
+export const GET = defineHandler((c) => {
   const urls = [
     ...buildStaticUrls(getTotalPages()),
     ...buildPostUrls(getAllPosts()),
@@ -77,7 +76,6 @@ export default createRoute((c) => {
 ${urls.join("\n")}
 </urlset>`;
 
-  return c.body(xml, HTTP_OK, {
-    "Content-Type": "application/xml; charset=utf-8",
-  });
+  c.header("Content-Type", "application/xml; charset=utf-8");
+  return c.body(xml);
 });

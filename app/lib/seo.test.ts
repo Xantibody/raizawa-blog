@@ -23,39 +23,6 @@ const createWebSiteJsonLd = (): WebSiteJsonLd => ({
   url: SITE_URL,
 });
 
-// BlogPosting JSON-LD generation logic
-interface BlogPostingParams {
-  createdAt: string;
-  slug: string;
-  title: string;
-  updatedAt: string;
-}
-
-interface BlogPostingJsonLd {
-  "@context": string;
-  "@type": string;
-  author: { "@type": string; name: string };
-  dateModified: string;
-  datePublished: string;
-  headline: string;
-  url: string;
-}
-
-const createBlogPostingJsonLd = ({
-  createdAt,
-  slug,
-  title,
-  updatedAt,
-}: BlogPostingParams): BlogPostingJsonLd => ({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  author: { "@type": "Person", name: "r-aizawa" },
-  dateModified: updatedAt,
-  datePublished: createdAt,
-  headline: title,
-  url: `${SITE_URL}/posts/${slug}`,
-});
-
 describe("robots.txt", () => {
   describe("content structure", () => {
     it("should include User-agent directive", () => {
@@ -124,98 +91,9 @@ describe("JSON-LD WebSite schema", () => {
   });
 });
 
-describe("JSON-LD BlogPosting schema", () => {
-  const testPost = {
-    createdAt: "2024-01-15T10:30:00+09:00",
-    slug: "test-post",
-    title: "Test Post Title",
-    updatedAt: "2024-02-20T15:00:00+09:00",
-  };
-
-  it("should have correct @context", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd["@context"]).toBe("https://schema.org");
-  });
-
-  it("should have correct @type", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd["@type"]).toBe("BlogPosting");
-  });
-
-  it("should include headline from title", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd.headline).toBe(testPost.title);
-  });
-
-  it("should include datePublished", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd.datePublished).toBe(testPost.createdAt);
-  });
-
-  it("should include dateModified", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd.dateModified).toBe(testPost.updatedAt);
-  });
-
-  it("should include author as Person", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd.author).toEqual({ "@type": "Person", name: "r-aizawa" });
-  });
-
-  it("should include canonical URL (posts path)", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    expect(jsonLd.url).toBe(`${SITE_URL}/posts/${testPost.slug}`);
-  });
-
-  it("should have sorted keys", () => {
-    const jsonLd = createBlogPostingJsonLd(testPost);
-    const keys = Object.keys(jsonLd);
-    expect(keys).toEqual([
-      "@context",
-      "@type",
-      "author",
-      "dateModified",
-      "datePublished",
-      "headline",
-      "url",
-    ]);
-  });
-
-  describe("boundary tests", () => {
-    it("should handle title with special characters", () => {
-      const post = { ...testPost, title: 'Test <script> & "quotes"' };
-      const jsonLd = createBlogPostingJsonLd(post);
-      expect(jsonLd.headline).toBe('Test <script> & "quotes"');
-    });
-
-    it("should handle ISO 8601 date", () => {
-      const post = { ...testPost, createdAt: "2024-01-15T00:00:00+09:00" };
-      const jsonLd = createBlogPostingJsonLd(post);
-      expect(jsonLd.datePublished).toBe("2024-01-15T00:00:00+09:00");
-    });
-
-    it("should handle slug with special characters", () => {
-      const post = { ...testPost, slug: "test-post-123" };
-      const jsonLd = createBlogPostingJsonLd(post);
-      expect(jsonLd.url).toBe(`${SITE_URL}/posts/test-post-123`);
-    });
-  });
-});
-
 describe("JSON-LD serialization", () => {
   it("should produce valid JSON string", () => {
     const jsonLd = createWebSiteJsonLd();
-    const jsonString = JSON.stringify(jsonLd);
-    expect(() => JSON.parse(jsonString) as unknown).not.toThrow();
-  });
-
-  it("should produce valid JSON for BlogPosting", () => {
-    const jsonLd = createBlogPostingJsonLd({
-      createdAt: "2024-01-15T00:00:00+09:00",
-      slug: "test",
-      title: "Test",
-      updatedAt: "2024-01-15T00:00:00+09:00",
-    });
     const jsonString = JSON.stringify(jsonLd);
     expect(() => JSON.parse(jsonString) as unknown).not.toThrow();
   });

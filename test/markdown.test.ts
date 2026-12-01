@@ -34,7 +34,7 @@ describe("markdown rendering with fixtures", () => {
     expect(html).toContain("<blockquote>");
 
     // Check OGP cards
-    expect(html).toContain("ogp-card");
+    expect(html).toContain("remark-link-card-plus__card");
     expect(html).toContain("github.com");
   }, 60_000);
 });

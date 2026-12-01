@@ -194,34 +194,34 @@ pre.shiki .line.highlighted.warning {
   background-color: rgba(210, 153, 34, 0.2);
 }
 
-/* OGP card styles */
-.ogp-card {
-  @apply flex bg-base-100 border border-base-300 rounded-lg overflow-hidden my-6 no-underline shadow-md transition-shadow;
+/* Link card styles (markup from remark-link-card-plus) */
+.remark-link-card-plus__container {
+  @apply my-6;
+}
+.remark-link-card-plus__card {
+  @apply flex bg-base-100 border border-base-300 rounded-lg overflow-hidden no-underline shadow-md transition-shadow;
   min-height: 120px;
 }
-.ogp-card:hover {
+.remark-link-card-plus__card:hover {
   @apply shadow-xl no-underline;
 }
-.ogp-image {
+.remark-link-card-plus__thumbnail {
   @apply flex items-center justify-center shrink-0 w-48 h-36 overflow-hidden bg-base-300;
 }
-.ogp-image img {
+.remark-link-card-plus__image {
   @apply w-full h-full object-cover;
 }
-.ogp-noimage {
-  @apply text-base-content/50 text-sm;
+.remark-link-card-plus__main {
+  @apply flex-1 min-w-0 p-4 flex flex-col justify-center;
 }
-.ogp-content {
-  @apply flex-1 p-4 flex flex-col justify-center;
+.remark-link-card-plus__title {
+  @apply text-lg font-semibold mb-2 text-base-content;
 }
-.ogp-title {
-  @apply block text-lg font-semibold mb-2 text-base-content;
+.remark-link-card-plus__description {
+  @apply text-sm text-base-content/70 mb-2 overflow-hidden text-ellipsis whitespace-nowrap;
 }
-.ogp-description {
-  @apply block text-sm text-base-content/70 mb-2 overflow-hidden text-ellipsis whitespace-nowrap;
-}
-.ogp-site {
-  @apply block text-xs text-base-content/50;
+.remark-link-card-plus__url {
+  @apply text-xs text-base-content/50;
 }
 
 /* Auto-hide header on scroll (desktop only) */
@@ -277,10 +277,10 @@ pre.shiki .line.highlighted.warning {
 
 /* Mobile styles */
 @media (max-width: 640px) {
-  .ogp-card {
+  .remark-link-card-plus__card {
     @apply flex-col;
   }
-  .ogp-image {
+  .remark-link-card-plus__thumbnail {
     @apply w-full h-44;
   }
   pre.shiki .line::before {

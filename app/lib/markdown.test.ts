@@ -112,6 +112,20 @@ describe("markdown rendering", () => {
       expect(html).toMatch(/line1<br\s*\/?>\s*line2/u);
     });
 
+    // An .invalid host fails DNS at once, so the card is built without waiting on the network
+    it("should turn a URL on its own line into a card and keep the next line as text", async () => {
+      const { html } = await renderMarkdown("https://nonexistent.invalid/\nnext line");
+      expect(html).toMatch(
+        /<a href="https:\/\/nonexistent\.invalid\/"[^>]*class="remark-link-card-plus__card"/u,
+      );
+      expect(html).toContain("<p>next line</p>");
+    });
+
+    it("should turn an angle-bracket URL on its own line into a card", async () => {
+      const { html } = await renderMarkdown("<https://nonexistent.invalid/>");
+      expect(html).toContain("remark-link-card-plus__card");
+    });
+
     it("should pass raw HTML through", async () => {
       const { html } = await renderMarkdown('<div class="note">raw</div>');
       expect(html).toContain('<div class="note">raw</div>');

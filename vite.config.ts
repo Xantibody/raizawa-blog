@@ -304,9 +304,9 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: false,
     },
     // AIDEV-NOTE: honox inlines every dependency into the SSG module runner, which has no
-    // `require`. The Markdown parser is a native addon and unified pulls in CommonJS `extend`,
-    // So both are left for Node to load
-    ssr: { external: ["@ox-content/napi", "unified"] },
+    // `require`. The Markdown parser is a native addon, and unified and the link card plugin
+    // Pull in CommonJS packages, so these are left for Node to load
+    ssr: { external: ["@ox-content/napi", "remark-link-card-plus", "unified"] },
     plugins: lazyPlugins(() => [
       tailwindcss(),
       gitTimestampsPlugin(resolve(import.meta.dirname, "app/posts")),

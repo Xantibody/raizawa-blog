@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@types/mdast": "4.0.4",
-    "@types/node": "^24",
+    "@types/node": "^26.0.0",
     "@types/react": "19.3.3",
     "@types/unist": "3.0.3",
     "knip": "^6.31.0",

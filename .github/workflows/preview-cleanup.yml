@@ -1,0 +1,32 @@
+name: Preview cleanup
+
+# PRごとのPreviewは閉じても残り続ける。マージでも却下でも、閉じたら消す
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+jobs:
+  delete-preview:
+    runs-on: ubuntu-latest
+    # ci.ymlのdeployと同じ条件。forkからのPRにはPreviewを作っていない
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+    # secretsはcfを呼ぶステップにだけ渡す。bun installが走らせる依存のスクリプトには見せない
+    env:
+      CF_SEND_TELEMETRY: "false"
+    steps:
+      - uses: actions/checkout@v7
+
+      # cfはflake.nixのtoolchainが持つ。ci.ymlのdeployと同じsetupで入れる
+      - uses: ./.github/actions/setup
+        with:
+          cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Delete the preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: bun run deploy:preview:delete "pr-${PR_NUMBER}"

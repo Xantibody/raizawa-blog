@@ -30,5 +30,12 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["app/**/*", "scripts/**/*", "test/**/*", "vite.config.ts", "void.config.ts"]
+  "include": [
+    "app/**/*",
+    "scripts/**/*",
+    "test/**/*",
+    "vite.config.ts",
+    "void.config.ts",
+    "cloudflare.config.ts"
+  ]
 }

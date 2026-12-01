@@ -22,11 +22,19 @@ jobs:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
-      deployments: write
       pull-requests: write
+    # secretsはcfを呼ぶステップにだけ渡す。bun installが走らせる依存のスクリプトには見せない
+    env:
+      CF_SEND_TELEMETRY: "false"
     steps:
-      # 配布設定(wrangler.toml)だけ要る。ビルドはやり直さない
+      # 配布設定(cloudflare.config.ts)だけ要る。ビルドはやり直さない
       - uses: actions/checkout@v7
+
+      # cfはflake.nixのtoolchainが持つ。checksと同じsetupで入れれば、
+      # 手元のdevShellとCIで同じ版のcfが動く
+      - uses: ./.github/actions/setup
+        with:
+          cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       # checksのbuildジョブが作ったものをそのまま配る。ここで組み直すと、
       # 検査したものと配ったものが別になる
@@ -35,36 +43,40 @@ jobs:
           name: dist
           path: dist/client/
 
-      # wrangler-actionはbun.lockを見てbunで動こうとするが、このジョブに
-      # bunは要らない(ビルドはchecks側で済んでいる)。wranglerはプロジェクトの
-      # 依存でもないので、ランナーに最初からあるnpmで取ってくれば足りる
       - name: Deploy to Cloudflare Workers (Production)
         if: github.event_name == 'push'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          packageManager: npm
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bun run deploy
 
+      # 本番への配備はmainに入ってからしか走らない。設定の誤りをPRのうちに見つけるため、
+      # アップロードせずに検証だけしておく。APIを呼ばないのでsecretsは要らない
+      - name: Validate the production deploy
+        if: github.event_name == 'pull_request'
+        run: bun run deploy --dry-run
+
+      # PRごとに本番のWorkerの下へPreviewを作る。同じPRへのpushは同じPreviewを上書きする
       - name: Deploy to Cloudflare Workers (Preview)
         if: github.event_name == 'pull_request'
         id: preview-deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          packageManager: npm
-          command: deploy --env preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          set -o pipefail
+          url="$(bun run --silent deploy:preview --preview-name "pr-${PR_NUMBER}" | jq -er '.preview_urls[0]')"
+          echo "url=${url}" >> "${GITHUB_OUTPUT}"
 
       - name: Comment preview URL on PR
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           # デプロイの実際の戻り値を使う。URLを手で書くと、名前を変えたときに嘘になる
-          PREVIEW_URL: ${{ steps.preview-deploy.outputs.deployment-url }}
+          PREVIEW_URL: ${{ steps.preview-deploy.outputs.url }}
           PR_NUMBER: ${{ github.event.number }}
         run: |
           body="### Preview Deployment
           Deployed to: ${PREVIEW_URL}"
-          gh pr comment "${PR_NUMBER}" --body "${body}" --edit-last 2>/dev/null ||
-            gh pr comment "${PR_NUMBER}" --body "${body}"
+          gh pr comment "${PR_NUMBER}" --body "${body}" --edit-last --create-if-none

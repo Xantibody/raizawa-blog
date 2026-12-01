@@ -47,6 +47,9 @@ hugo.linux
 .void-wrangler.jsonc
 *.local
 
+# cf (Cloudflare CLI) build output
+.cloudflare/
+
 # Generated posts data
 app/lib/posts-data.ts
 

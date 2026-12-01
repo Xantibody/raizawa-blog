@@ -37,6 +37,7 @@
           name = "raizawa-blog-toolchain";
           paths = with pkgs; [
             bun
+            cf
             nodejs-slim_24
             mdsf
             rustfmt

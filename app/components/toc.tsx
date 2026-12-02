@@ -1,29 +1,12 @@
 import type { FC, ReactNode } from "react";
 import type { TocItem } from "../lib/toc";
+import { scrollspyScript } from "./toc-scrollspy";
 
 const MIN_TOC_ITEMS = 2;
 const H2_LEVEL = 2;
 const H3_LEVEL = 3;
 const H3_INDENT = "pl-phi-4";
 const H4_INDENT = "pl-phi-6";
-
-const scrollspyScript = `{
-  const tocLinks = document.querySelectorAll('.toc-link');
-  const headings = document.querySelectorAll('article h2[id], article h3[id], article h4[id]');
-  if (tocLinks.length === 0 || headings.length === 0) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        tocLinks.forEach(link => link.classList.remove('active'));
-        const activeLink = document.querySelector('.toc-link[href="#' + entry.target.id + '"]');
-        if (activeLink) activeLink.classList.add('active');
-      }
-    }
-  }, { rootMargin: (window.matchMedia('(min-width: 1024px)').matches ? '0px' : '-5rem') + ' 0px -80% 0px' });
-
-  headings.forEach(h => observer.observe(h));
-}`;
 
 const shouldShowToc = (items: TocItem[]): boolean => items.length >= MIN_TOC_ITEMS;
 

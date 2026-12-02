@@ -46,7 +46,7 @@
     "@types/unist": "3.0.3",
     "diff": "9.0.0",
     "hast-util-from-html": "2.1.0",
-    "hast-util-to-text": "4.0.3",
+    "hast-util-to-text": "4.0.5",
     "knip": "^6.31.0",
     "pagefind": "^1.5.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",

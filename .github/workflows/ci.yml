@@ -15,14 +15,38 @@ jobs:
     uses: ./.github/workflows/checks.yml
     secrets: inherit
 
-  deploy:
-    needs: checks
+  # PRの出力と比べるために、マージ先(base)の出力を作る。checksと並べて走らせるので待ち時間は増えない
+  build-base:
+    # previewと同じ条件。比べる相手がいないところでは作らない
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    # forkからのPRにはsecretsが渡らない。走らせても必ず失敗するので出さない
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
-      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          # checksのbuildと同じ理由。記事の更新日をgit logから引く
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+        with:
+          cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - run: bun run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-base
+          path: dist/client/
+          retention-days: 1
+
+  deploy:
+    needs: checks
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     # secretsはcfを呼ぶステップにだけ渡す。bun installが走らせる依存のスクリプトには見せない
     env:
       CF_SEND_TELEMETRY: "false"
@@ -44,21 +68,57 @@ jobs:
           path: dist/client/
 
       - name: Deploy to Cloudflare Workers (Production)
-        if: github.event_name == 'push'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bun run deploy
 
+  # 出力がbaseと変わったPRにだけPreviewを作り、変わったページと本文の差分をコメントする
+  preview:
+    needs: [checks, build-base]
+    # forkからのPRにはsecretsが渡らない。走らせても必ず失敗するので出さない
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    # deployと同じ理由で、secretsはcfを呼ぶステップにだけ渡す
+    env:
+      CF_SEND_TELEMETRY: "false"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/client/
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-base
+          path: ${{ runner.temp }}/dist-base/
+
       # 本番への配備はmainに入ってからしか走らない。設定の誤りをPRのうちに見つけるため、
       # アップロードせずに検証だけしておく。APIを呼ばないのでsecretsは要らない
       - name: Validate the production deploy
-        if: github.event_name == 'pull_request'
         run: bun run deploy --dry-run
+
+      - name: Compare the output with the base
+        id: compare
+        env:
+          REPORT: ${{ runner.temp }}/report.json
+          BASE_DIST: ${{ runner.temp }}/dist-base
+        run: |
+          bun scripts/dist-diff/print-report.ts "${BASE_DIST}" dist/client > "${REPORT}"
+          echo "changed=$(jq -r .changed "${REPORT}")" >> "${GITHUB_OUTPUT}"
 
       # PRごとに本番のWorkerの下へPreviewを作る。同じPRへのpushは同じPreviewを上書きする
       - name: Deploy to Cloudflare Workers (Preview)
-        if: github.event_name == 'pull_request'
+        if: steps.compare.outputs.changed == 'true'
         id: preview-deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -69,14 +129,14 @@ jobs:
           url="$(bun run --silent deploy:preview --preview-name "pr-${PR_NUMBER}" | jq -er '.preview_urls[0]')"
           echo "url=${url}" >> "${GITHUB_OUTPUT}"
 
-      - name: Comment preview URL on PR
-        if: github.event_name == 'pull_request'
+      - name: Comment the result on the PR
         env:
           GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/report.json
+          BODY: ${{ runner.temp }}/comment.md
           # デプロイの実際の戻り値を使う。URLを手で書くと、名前を変えたときに嘘になる
           PREVIEW_URL: ${{ steps.preview-deploy.outputs.url }}
           PR_NUMBER: ${{ github.event.number }}
         run: |
-          body="### Preview Deployment
-          Deployed to: ${PREVIEW_URL}"
-          gh pr comment "${PR_NUMBER}" --body "${body}" --edit-last --create-if-none
+          bun scripts/dist-diff/print-comment.ts "${REPORT}" ${PREVIEW_URL:+"${PREVIEW_URL}"} > "${BODY}"
+          gh pr comment "${PR_NUMBER}" --body-file "${BODY}" --edit-last --create-if-none

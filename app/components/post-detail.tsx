@@ -26,13 +26,12 @@ const PrevPostLink: FC<{ linkPrefix: string; prev: PostMeta | undefined }> = ({
     return <div />;
   }
   return (
-    <a
-      href={`${linkPrefix}${prev.slug}`}
-      className="card bg-base-100 shadow-sm hover:shadow-md transition-shadow"
-    >
-      <div className="card-body p-phi-4">
+    <a href={`${linkPrefix}${prev.slug}`} className="group">
+      <div className="flex flex-col gap-phi-1">
         <span className="text-xs opacity-60">← 前の記事</span>
-        <span className="text-sm font-medium">{prev.title}</span>
+        <span className="text-sm font-medium group-hover:text-primary transition-colors">
+          {prev.title}
+        </span>
       </div>
     </a>
   );
@@ -46,13 +45,12 @@ const NextPostLink: FC<{ linkPrefix: string; next: PostMeta | undefined }> = ({
     return <></>;
   }
   return (
-    <a
-      href={`${linkPrefix}${next.slug}`}
-      className="card bg-base-100 shadow-sm hover:shadow-md transition-shadow sm:text-right"
-    >
-      <div className="card-body p-phi-4">
+    <a href={`${linkPrefix}${next.slug}`} className="group sm:text-right">
+      <div className="flex flex-col gap-phi-1">
         <span className="text-xs opacity-60">次の記事 →</span>
-        <span className="text-sm font-medium">{next.title}</span>
+        <span className="text-sm font-medium group-hover:text-primary transition-colors">
+          {next.title}
+        </span>
       </div>
     </a>
   );
@@ -74,8 +72,7 @@ const PostNav: FC<{
   );
 };
 
-// タイトルと本文はひと続きの記事なので、別々の箱に分けず
-// 1枚の紙の中で罫線だけで区切る。
+// The title and the body are one article, so a rule separates them instead of two boxes
 const PostHeader: FC<{ meta: PostMeta }> = ({ meta }) => (
   <header className="mb-phi-5 pb-phi-5 border-b border-base-300">
     <h1 className="text-2xl sm:text-3xl font-bold">{meta.title}</h1>
@@ -124,11 +121,8 @@ const PostDetail: FC<PostDetailProps> = ({
   <Container wide={shouldShowToc(post.toc)}>
     <TocLayout items={post.toc}>
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
-      {/* 読むための面。押せないので影は付けない */}
-      <article
-        className="bg-base-100 rounded-lg p-phi-5"
-        data-pagefind-body={pagefindBody || undefined}
-      >
+      {/* Placed straight on the page background: there is only one surface */}
+      <article data-pagefind-body={pagefindBody || undefined}>
         <PostHeader meta={post.meta} />
         <div className="prose-article" dangerouslySetInnerHTML={{ __html: post.html }}></div>
       </article>

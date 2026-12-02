@@ -43,7 +43,7 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => (
           id="header-wrapper"
           className="fixed top-0 left-0 right-0 z-40 transition-opacity duration-300"
         >
-          <div className="navbar bg-base-100 shadow-sm">
+          <div className="navbar bg-base-100">
             <div className="flex-none">
               <label
                 htmlFor={DRAWER_ID}

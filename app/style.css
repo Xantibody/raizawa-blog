@@ -201,11 +201,11 @@ pre.shiki .line.highlighted.warning {
   @apply my-6;
 }
 .remark-link-card-plus__card {
-  @apply flex bg-base-100 border border-base-300 rounded-lg overflow-hidden no-underline shadow-md transition-shadow;
+  @apply flex bg-base-100 border border-base-300 rounded-lg overflow-hidden no-underline transition-colors;
   min-height: 120px;
 }
 .remark-link-card-plus__card:hover {
-  @apply shadow-xl no-underline;
+  @apply border-primary no-underline;
 }
 .remark-link-card-plus__thumbnail {
   @apply flex items-center justify-center shrink-0 w-48 h-36 overflow-hidden bg-base-300;

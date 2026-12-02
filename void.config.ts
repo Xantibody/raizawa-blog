@@ -9,7 +9,7 @@ export default defineConfig({
   output: "static",
   head: {
     htmlAttrs: { lang: "ja", "data-theme": "retro" },
-    bodyAttrs: { class: "min-h-screen bg-base-200" },
+    bodyAttrs: { class: "min-h-screen bg-base-100" },
     meta: [
       // eslint-disable-next-line unicorn/text-encoding-identifier-case -- the HTML label, not a Node encoding
       { charset: "utf-8" },

@@ -8,11 +8,11 @@ interface PostListProps {
 }
 
 const PostList: FC<PostListProps> = ({ posts, linkPrefix = "/posts/" }) => (
-  <ul className="space-y-phi-4">
+  <ul className="space-y-phi-5">
     {posts.map((post) => (
-      <li className="card bg-base-100 shadow-md hover:shadow-lg transition-shadow" key={post.slug}>
-        <div className="card-body p-phi-4">
-          <h2 className="card-title text-lg">
+      <li key={post.slug}>
+        <div className="flex flex-col gap-phi-1">
+          <h2 className="text-lg font-bold">
             <a href={`${linkPrefix}${post.slug}`} className="hover:text-primary transition-colors">
               {post.title}
             </a>
@@ -29,7 +29,7 @@ const PostList: FC<PostListProps> = ({ posts, linkPrefix = "/posts/" }) => (
             )}
           </div>
           {post.tags.length > 0 && (
-            <div className="card-actions justify-start mt-phi-3">
+            <div className="flex flex-wrap gap-phi-2 mt-phi-2">
               {post.tags.map((tag) => (
                 <a
                   className="badge badge-outline badge-sm hover:badge-primary"

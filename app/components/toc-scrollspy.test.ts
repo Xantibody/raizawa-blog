@@ -14,10 +14,10 @@ const fakeLink = (href: string): FakeLink => {
   const classes = new Set<string>();
   return {
     classList: {
-      add: (name) => {
+      add: (name): void => {
         classes.add(name);
       },
-      remove: (name) => {
+      remove: (name): void => {
         classes.delete(name);
       },
     },

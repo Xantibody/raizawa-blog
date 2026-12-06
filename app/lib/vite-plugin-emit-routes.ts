@@ -27,7 +27,7 @@ const emitRoutesPlugin = (paths: readonly string[]): Plugin => {
     apply: "build",
 
     closeBundle: {
-      async handler() {
+      async handler(): Promise<void> {
         if (this.environment.name !== "client") {
           return;
         }
@@ -48,7 +48,7 @@ const emitRoutesPlugin = (paths: readonly string[]): Plugin => {
       sequential: true,
     },
 
-    configResolved(config) {
+    configResolved(config): void {
       distDir = join(config.root, "dist");
     },
 

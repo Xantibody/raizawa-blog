@@ -223,7 +223,7 @@ const gitTimestampsPlugin = (postsDir: string): Plugin => {
   let ctx: CollectContext = { isDev: false, postsDir: resolvedPostsDir, repoRoot: "" };
 
   return {
-    configResolved(config) {
+    configResolved(config): void {
       ctx = {
         isDev: config.command === "serve",
         postsDir: resolvedPostsDir,
@@ -232,13 +232,13 @@ const gitTimestampsPlugin = (postsDir: string): Plugin => {
       timestamps = collectTimestamps(resolvedPostsDir, ctx);
     },
 
-    handleHotUpdate({ file }) {
+    handleHotUpdate({ file }): void {
       if (file.startsWith(resolvedPostsDir) && file.endsWith(".md")) {
         timestamps = collectTimestamps(resolvedPostsDir, ctx);
       }
     },
 
-    load(id) {
+    load(id): string | undefined {
       if (id === RESOLVED_VIRTUAL_MODULE_ID) {
         return `export default ${JSON.stringify(timestamps)};`;
       }
@@ -246,7 +246,7 @@ const gitTimestampsPlugin = (postsDir: string): Plugin => {
 
     name: "vite-plugin-git-timestamps",
 
-    resolveId(id) {
+    resolveId(id): string | undefined {
       if (id === VIRTUAL_MODULE_ID) {
         return RESOLVED_VIRTUAL_MODULE_ID;
       }

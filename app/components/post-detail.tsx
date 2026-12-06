@@ -3,8 +3,8 @@ import type { Post, PostMeta } from "../lib/posts";
 import { Breadcrumbs } from "./breadcrumbs";
 import type { Crumb } from "./breadcrumbs";
 import { Container } from "./container";
+import { MetaLine, TagList } from "./post-meta";
 import { TocLayout, shouldShowToc } from "./toc";
-import { UpdatedAt } from "./updated-at";
 
 const copyScript = `document.querySelectorAll('.copy-button').forEach(button => {
   button.addEventListener('click', async () => {
@@ -28,8 +28,8 @@ const PrevPostLink: FC<{ linkPrefix: string; prev: PostMeta | undefined }> = ({
   return (
     <a href={`${linkPrefix}${prev.slug}`} className="group">
       <div className="flex flex-col gap-phi-1">
-        <span className="text-xs opacity-60">← 前の記事</span>
-        <span className="text-sm font-medium group-hover:text-primary transition-colors">
+        <span className="text-phi-xs opacity-60">← 前の記事</span>
+        <span className="text-phi-base font-medium group-hover:text-primary transition-colors">
           {prev.title}
         </span>
       </div>
@@ -47,8 +47,8 @@ const NextPostLink: FC<{ linkPrefix: string; next: PostMeta | undefined }> = ({
   return (
     <a href={`${linkPrefix}${next.slug}`} className="group sm:text-right">
       <div className="flex flex-col gap-phi-1">
-        <span className="text-xs opacity-60">次の記事 →</span>
-        <span className="text-sm font-medium group-hover:text-primary transition-colors">
+        <span className="text-phi-xs opacity-60">次の記事 →</span>
+        <span className="text-phi-base font-medium group-hover:text-primary transition-colors">
           {next.title}
         </span>
       </div>
@@ -72,32 +72,13 @@ const PostNav: FC<{
   );
 };
 
-// The title and the body are one article, so a rule separates them instead of two boxes
+// The title and the body are one article, so a rule separates them instead of two boxes.
+// タイトルは本文の h2 (phi-2xl) より一段大きくする（コントラスト）
 const PostHeader: FC<{ meta: PostMeta }> = ({ meta }) => (
   <header className="mb-phi-5 pb-phi-5 border-b border-base-300">
-    <h1 className="text-2xl sm:text-3xl font-bold">{meta.title}</h1>
-    <div className="text-sm opacity-70 mt-phi-1">
-      <time>{new Date(meta.createdAt).toLocaleDateString("ja-JP")}</time>
-      <UpdatedAt createdAt={meta.createdAt} updatedAt={meta.updatedAt} />
-      {meta.category !== "" && (
-        <span>
-          {" "}
-          •{" "}
-          <a href={`/category/${meta.category}`} className="link link-hover">
-            {meta.category}
-          </a>
-        </span>
-      )}
-    </div>
-    {meta.tags.length > 0 && (
-      <div className="flex flex-wrap gap-phi-2 mt-phi-3">
-        {meta.tags.map((tag) => (
-          <a className="badge badge-primary badge-outline" key={tag} href={`/tag/${tag}`}>
-            {tag}
-          </a>
-        ))}
-      </div>
-    )}
+    <h1 className="text-phi-3xl font-bold mb-phi-1">{meta.title}</h1>
+    <MetaLine meta={meta} showUpdated />
+    <TagList tags={meta.tags} />
   </header>
 );
 

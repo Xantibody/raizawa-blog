@@ -34,17 +34,22 @@ const headerScrollScript = `{
 // The <html>, <head> and <body> around this come from void.config.ts and each page's head()
 const Layout: FC<{ children: ReactNode }> = ({ children }) => (
   <>
-    <div className="drawer">
+    <div className="drawer drawer-end">
       <input id={DRAWER_ID} type="checkbox" className="drawer-toggle" />
-      {/* 固定ヘッダーの高さ(navbar = 4rem)を pt-16 で打ち消している。
-          daisyUI が決めている値なので φ スケールには乗せない */}
+      {/* 固定ヘッダーの高さ(h-16 = 4rem)を pt-16 で打ち消している。
+          ボタンの大きさ(daisyUI)から決めた値なので φ スケールには乗せない */}
       <div className="drawer-content flex flex-col pt-16">
         <div
           id="header-wrapper"
           className="fixed top-0 left-0 right-0 z-40 transition-opacity duration-300"
         >
-          <div className="navbar bg-base-100">
-            <div className="flex-none">
+          {/* 中身を本文と同じ幅・同じ左端に置く（整列）。
+              幅は style.css の .header-inner がページの Container に合わせる */}
+          <div className="bg-base-100">
+            <div className="header-inner mx-auto max-w-3xl px-phi-4 h-16 flex items-center justify-between">
+              <a href="/" className="text-phi-lg font-bold hover:text-primary transition-colors">
+                {SITE_TITLE}
+              </a>
               <label
                 htmlFor={DRAWER_ID}
                 aria-label="open sidebar"
@@ -52,11 +57,6 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => (
               >
                 <HamburgerIcon />
               </label>
-            </div>
-            <div className="flex-1">
-              <a href="/" className="btn btn-ghost text-xl">
-                {SITE_TITLE}
-              </a>
             </div>
           </div>
         </div>

@@ -67,7 +67,7 @@ const TocLayout: FC<{ items: TocItem[]; children: ReactNode }> = ({ items, child
             className="drawer-overlay"
           />
           <div className="bg-base-200 min-h-full w-60 p-phi-4">
-            <h2 className="font-bold mb-phi-3 text-sm">目次</h2>
+            <h2 className="font-bold mb-phi-3 text-phi-xs">目次</h2>
             <TocList items={items} />
           </div>
         </div>

@@ -57,6 +57,9 @@ jobs:
 
       - run: bun run build
 
+      # ビルド結果（dist/client）を見るテスト。ビルドを待つので test ジョブには入れない
+      - run: bun run test:dist
+
       # デプロイジョブはこれを受け取る。同じ成果物を配るので、
       # 検査したものと配ったものが違う、ということが起きない
       - uses: actions/upload-artifact@v7

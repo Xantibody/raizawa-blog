@@ -56,7 +56,8 @@ const TocLayout: FC<{ items: TocItem[]; children: ReactNode }> = ({ items, child
     <>
       <div className="drawer drawer-end lg:drawer-open">
         <input id={TOC_DRAWER_ID} type="checkbox" className="drawer-toggle" />
-        <div className="drawer-content">
+        {/* 目次の線と本文の間をあける。詰めるとリンクカードの枠が目次の線とくっつく（近接） */}
+        <div className="drawer-content lg:pr-phi-5">
           <MobileToc items={items} />
           {children}
         </div>
@@ -66,7 +67,9 @@ const TocLayout: FC<{ items: TocItem[]; children: ReactNode }> = ({ items, child
             aria-label="close table of contents"
             className="drawer-overlay"
           />
-          <div className="bg-base-200 min-h-full w-60 p-phi-4">
+          {/* 面を重ねず、本文との境目は線 1 本にする。lg 未満ではドロワーとして本文の上に
+              重なるので、そのときだけ地の色で塗る */}
+          <div className="bg-base-100 lg:bg-transparent border-l border-base-300 min-h-full w-60 p-phi-4">
             <h2 className="font-bold mb-phi-3 text-phi-xs">目次</h2>
             <TocList items={items} />
           </div>

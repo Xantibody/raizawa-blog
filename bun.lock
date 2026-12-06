@@ -9,7 +9,7 @@
         "@ox-content/napi": "3.10.2",
         "@shikijs/transformers": "^3.21.0",
         "@tailwindcss/vite": "^4.1.18",
-        "@void/react": "1.12.2",
+        "@void/react": "1.13.0",
         "daisyui": "^5.5.18",
         "gray-matter-es": "^0.2.1",
         "mdast-util-compact": "5.0.0",
@@ -594,7 +594,7 @@
 
     "@void/platform": ["@void/platform@1.13.0", "", { "dependencies": { "@void/deploy-core": "1.13.0", "pathslash": "^0.1.0" } }, "sha512-X8Ad1XIiaWspECYEw6cGPbsb+puvvyzJewJPG2Ba6v+INVYOkFr0UINP4j/ebon++hdyrv3MNx/chsknucfVtg=="],
 
-    "@void/react": ["@void/react@1.12.2", "", { "dependencies": { "@vitejs/plugin-react": "^6.3.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "vite": "^8.0.0", "void": "1.12.2" } }, "sha512-Jm7LNTz/yHltctQsZmFPdzMYdefTjhLWmkl8PcXs3b+iOBEaAV36mnlYrM6t7AHLYBYNc1y9T15ua8jsFvnmiQ=="],
+    "@void/react": ["@void/react@1.13.0", "", { "dependencies": { "@vitejs/plugin-react": "^6.3.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "vite": "^8.0.0", "void": "1.13.0" } }, "sha512-ZGx4KQYGkSCwyp77Am1xF6HlFV65OHorAJeIdoh8zeOq9pM8sZ4u1pdU91oMYXq9iYpAt22RkL4JzL+7bsMvBQ=="],
 
     "@voidzero-dev/vite-plus-darwin-arm64": ["@voidzero-dev/vite-plus-darwin-arm64@1.8.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-j2QR6zkjDpHh9oOIgVaqljY2wbJcdgqF53Mbdhr8zPnB4bDOVf9fnxpV9MqJdRAfPAqwgU+qMpVeA3hSUddBpQ=="],
 

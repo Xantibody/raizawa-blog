@@ -25,7 +25,7 @@
     "@ox-content/napi": "3.10.2",
     "@shikijs/transformers": "^3.21.0",
     "@tailwindcss/vite": "^4.1.18",
-    "@void/react": "1.12.2",
+    "@void/react": "1.13.0",
     "daisyui": "^5.5.18",
     "gray-matter-es": "^0.2.1",
     "mdast-util-compact": "5.0.0",

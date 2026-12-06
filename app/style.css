@@ -12,6 +12,18 @@ html {
 }
 
 @theme {
+  /*
+   * 書体。役割ごとに 1 つずつ。
+   *   見出し   Zen Antique Soft    … 古い活字の見出し。ウェイトは 400 しかない
+   *   本文     Zen Old Mincho      … 長文は明朝で読む
+   *   ラベル   Zen Kaku Gothic New … 日付・タグ・ナビなど。本文の明朝と分ける（既定の sans）
+   *   コード   0xProto + IBM Plex Sans JP … Explex と同じ合成元
+   */
+  --font-heading: "Zen Antique Soft", "Zen Old Mincho", serif;
+  --font-body: "Zen Old Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "0xProto", "IBM Plex Sans JP", ui-monospace, SFMono-Regular, Consolas, monospace;
+
   /* Golden Ratio (phi = 1.618) Design Tokens */
 
   /* Spacing: base = 1rem */
@@ -36,6 +48,9 @@ html {
    */
   --text-phi-sm: 0.618rem;
   --text-phi-sm--line-height: 1.618;
+  /* 日付・タグ・補足。0.618rem(約10px)では小さすぎるので、間に 1/sqrt(phi) を足した */
+  --text-phi-xs: 0.786rem;
+  --text-phi-xs--line-height: 1.618;
   --text-phi-base: 1rem;
   --text-phi-base--line-height: 1.618;
   --text-phi-lg: 1.272rem; /* sqrt(phi) */
@@ -62,23 +77,34 @@ html {
 
 /* Article content styles */
 @layer components {
+  .prose-article {
+    @apply font-body;
+  }
+
   /* Padding, not margin: the gap around a heading adds to its neighbours' margins
      instead of collapsing into them, as it did when headings sat in a flex wrapper */
   .prose-article h1 {
-    @apply text-phi-3xl font-bold pt-phi-6 pb-phi-4;
+    @apply text-phi-3xl font-heading font-normal pt-phi-6 pb-phi-4;
   }
   .prose-article h2 {
-    @apply text-phi-2xl font-bold pt-phi-5 pb-phi-3;
+    @apply text-phi-2xl font-heading font-normal pt-phi-5 pb-phi-3;
   }
   .prose-article h3 {
-    @apply text-phi-xl font-bold pt-phi-4 pb-phi-2;
+    @apply text-phi-xl font-heading font-normal pt-phi-4 pb-phi-2;
   }
   .prose-article h4 {
-    @apply text-phi-lg font-bold pt-phi-3 pb-phi-2;
+    /* 上の空きを下より広くして、続く本文の側に寄せる（近接） */
+    @apply text-phi-lg font-heading font-normal pt-phi-4 pb-phi-2;
   }
 
   .prose-article blockquote {
-    @apply border-l-4 border-base-300 pl-phi-4 my-phi-4 text-base-content/70;
+    /* 罫線の 4px を差し引いて、文字の左端を箇条書きと同じ phi-5 にそろえる（整列） */
+    @apply border-l-4 border-base-300 pl-[calc(var(--spacing-phi-5)-4px)] my-phi-4 text-base-content/70;
+  }
+  /* 引用して、直後の箇条書きで考えたことを足す書き方が多い。
+     引用とそのコメントは 1 組なので間を詰める（近接） */
+  .prose-article blockquote + :is(ul, ol) {
+    @apply mt-phi-2;
   }
 
   .prose-article table {
@@ -110,7 +136,8 @@ html {
   }
 
   .prose-article code:not(pre code) {
-    @apply bg-base-200 px-phi-2 py-phi-1 rounded text-sm font-mono text-error;
+    /* 色は付けない。本文で目立つ色はリンクだけにする（コントラスト） */
+    @apply bg-base-200 px-phi-2 py-phi-1 rounded text-sm font-mono;
   }
 
   .prose-article .header-anchor {
@@ -131,6 +158,7 @@ pre.shiki {
   overflow-x: auto;
   padding: 1rem;
   border-radius: 0.5rem;
+  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
 
@@ -156,7 +184,7 @@ pre.shiki {
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   border-bottom: 1px solid #444d56;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 pre.shiki .line::before {
@@ -258,23 +286,15 @@ pre.shiki .line.highlighted.warning {
   }
 }
 
+/* ヘッダーの中身は、そのページの本文と同じ幅にそろえる（整列）。
+   目次のある記事は Container が max-w-6xl になるので、それに合わせる */
+body:has([data-wide]) .header-inner {
+  @apply max-w-6xl;
+}
+
 /* TOC active link */
 .toc-link.active {
   @apply font-bold text-primary;
-}
-
-/* Post navigation */
-.post-nav {
-  @apply flex justify-between mt-8 pt-6 border-t border-base-300;
-}
-.post-nav a {
-  @apply link link-primary max-w-[45%];
-}
-.post-nav-prev {
-  @apply text-left;
-}
-.post-nav-next {
-  @apply text-right ml-auto;
 }
 
 /* Mobile styles */

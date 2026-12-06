@@ -15,9 +15,8 @@ const searchBox = `
 const Search: FC = () => (
   <Container>
     <PageHeader title="検索" />
-    <main className="card bg-base-100 shadow-sm">
-      <div className="card-body p-phi-5" dangerouslySetInnerHTML={{ __html: searchBox }}></div>
-    </main>
+    {/* 検索欄も地の上に直接置く。箱は並びを見せるだけで、読む助けにならない */}
+    <main dangerouslySetInnerHTML={{ __html: searchBox }}></main>
   </Container>
 );
 

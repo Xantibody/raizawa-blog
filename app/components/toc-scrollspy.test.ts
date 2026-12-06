@@ -28,11 +28,17 @@ const fakeLink = (href: string): FakeLink => {
 
 const observers: FakeObserver[] = [];
 
+// Like the browser, the constructor throws unless every rootMargin value is in px or %
+const ROOT_MARGIN = /^(?:-?\d+(?:\.\d+)?(?:px|%)\s*){1,4}$/u;
+
 class FakeObserver {
   public readonly notify: Notify;
   public readonly targets: unknown[] = [];
 
-  public constructor(notify: Notify) {
+  public constructor(notify: Notify, options: { rootMargin: string }) {
+    if (!ROOT_MARGIN.test(options.rootMargin)) {
+      throw new SyntaxError(`rootMargin must be in px or %: ${options.rootMargin}`);
+    }
     this.notify = notify;
     observers.push(this);
   }
@@ -64,5 +70,19 @@ describe("scrollspyScript", () => {
     expect(observer?.targets).toEqual(headings);
     expect([...(links[0]?.classes ?? [])]).toEqual([]);
     expect([...(links[1]?.classes ?? [])]).toEqual(["active"]);
+  });
+
+  it.each([
+    ["below lg", false],
+    ["at lg and above", true],
+  ])("should build the observer %s", (_label, wide) => {
+    const before = observers.length;
+    runInNewContext(scrollspyScript, {
+      IntersectionObserver: FakeObserver,
+      document: { querySelectorAll: () => [{ id: "はじめに" }] },
+      matchMedia: () => ({ matches: wide }),
+    });
+
+    expect(observers).toHaveLength(before + 1);
   });
 });

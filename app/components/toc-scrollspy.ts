@@ -6,8 +6,9 @@ const scrollspy = (): void => {
   if (links.length === 0 || headings.length === 0) {
     return;
   }
-  // Below lg the fixed header covers the top 5rem, so a heading counts once it clears the header
-  let top = "-5rem";
+  // Below lg the fixed header covers the top 5rem, so a heading counts once it clears the header.
+  // AIDEV-NOTE: rootMargin takes only px or %, and the constructor throws on rem. 80px = 5rem
+  let top = "-80px";
   if (globalThis.matchMedia("(min-width: 1024px)").matches) {
     top = "0px";
   }

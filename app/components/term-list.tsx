@@ -12,7 +12,7 @@ const TermList: FC<{ terms: Term[] }> = ({ terms }) => (
   <ul className="space-y-phi-5">
     {terms.map((term) => (
       <li key={term.href} className="flex flex-col gap-phi-1">
-        <h2 className="text-phi-lg font-bold">
+        <h2 className="text-phi-lg font-heading">
           <a href={term.href} className="hover:text-primary transition-colors">
             {term.name}
           </a>

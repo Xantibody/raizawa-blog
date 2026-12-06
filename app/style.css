@@ -12,6 +12,18 @@ html {
 }
 
 @theme {
+  /*
+   * 書体。役割ごとに 1 つずつ。
+   *   見出し   Zen Antique Soft    … 古い活字の見出し。ウェイトは 400 しかない
+   *   本文     Zen Old Mincho      … 長文は明朝で読む
+   *   ラベル   Zen Kaku Gothic New … 日付・タグ・ナビなど。本文の明朝と分ける（既定の sans）
+   *   コード   0xProto + IBM Plex Sans JP … Explex と同じ合成元
+   */
+  --font-heading: "Zen Antique Soft", "Zen Old Mincho", serif;
+  --font-body: "Zen Old Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "0xProto", "IBM Plex Sans JP", ui-monospace, SFMono-Regular, Consolas, monospace;
+
   /* Golden Ratio (phi = 1.618) Design Tokens */
 
   /* Spacing: base = 1rem */
@@ -65,20 +77,24 @@ html {
 
 /* Article content styles */
 @layer components {
+  .prose-article {
+    @apply font-body;
+  }
+
   /* Padding, not margin: the gap around a heading adds to its neighbours' margins
      instead of collapsing into them, as it did when headings sat in a flex wrapper */
   .prose-article h1 {
-    @apply text-phi-3xl font-bold pt-phi-6 pb-phi-4;
+    @apply text-phi-3xl font-heading font-normal pt-phi-6 pb-phi-4;
   }
   .prose-article h2 {
-    @apply text-phi-2xl font-bold pt-phi-5 pb-phi-3;
+    @apply text-phi-2xl font-heading font-normal pt-phi-5 pb-phi-3;
   }
   .prose-article h3 {
-    @apply text-phi-xl font-bold pt-phi-4 pb-phi-2;
+    @apply text-phi-xl font-heading font-normal pt-phi-4 pb-phi-2;
   }
   .prose-article h4 {
     /* 上の空きを下より広くして、続く本文の側に寄せる（近接） */
-    @apply text-phi-lg font-bold pt-phi-4 pb-phi-2;
+    @apply text-phi-lg font-heading font-normal pt-phi-4 pb-phi-2;
   }
 
   .prose-article blockquote {
@@ -142,6 +158,7 @@ pre.shiki {
   overflow-x: auto;
   padding: 1rem;
   border-radius: 0.5rem;
+  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
 
@@ -167,7 +184,7 @@ pre.shiki {
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   border-bottom: 1px solid #444d56;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 pre.shiki .line::before {

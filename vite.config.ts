@@ -264,6 +264,11 @@ const lint: OxlintConfig = {
 
 export default defineConfig({
   lint,
+  build: {
+    // Inlining nothing keeps small font slices out of the CSS as base64 (it grew to hundreds of KB).
+    // The fonts are split by unicode-range, so as files only the slices a page needs are fetched
+    assetsInlineLimit: 0,
+  },
   // Posts are prose checked by textlint; an oxfmt upgrade must not rewrite 100+ articles
   fmt: { ignorePatterns: ["app/posts/**"] },
   plugins: lazyPlugins(() => [
@@ -271,7 +276,14 @@ export default defineConfig({
     voidReact(),
     tailwindcss(),
     gitTimestampsPlugin(resolve(import.meta.dirname, "app/posts")),
-    emitRoutesPlugin(["/feed.xml", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/robots.txt"]),
+    emitRoutesPlugin([
+      "/feed.xml",
+      "/sitemap.xml",
+      "/llms.txt",
+      "/llms-full.txt",
+      "/robots.txt",
+      "/font-licenses.txt",
+    ]),
   ]),
   test: {
     exclude: ["**/node_modules/**", "**/.direnv/**"],

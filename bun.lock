@@ -5,6 +5,11 @@
     "": {
       "name": "raizawa-blog",
       "dependencies": {
+        "@fontsource/0xproto": "5.2.2",
+        "@fontsource/ibm-plex-sans-jp": "5.3.2",
+        "@fontsource/zen-antique-soft": "5.3.2",
+        "@fontsource/zen-kaku-gothic-new": "5.3.2",
+        "@fontsource/zen-old-mincho": "5.3.2",
         "@hono/node-server": "2.1.11",
         "@ox-content/napi": "3.10.2",
         "@shikijs/transformers": "^3.21.0",
@@ -167,6 +172,16 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.28.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
+
+    "@fontsource/0xproto": ["@fontsource/0xproto@5.2.2", "", {}, "sha512-JBSGdWop6lq2qTYjWxa4vH+yrELb/SyM2phvWx3zsva0PLoovaT7gTBwlF09jo2p3I2PQLQexT3NyHT4qGNp3g=="],
+
+    "@fontsource/ibm-plex-sans-jp": ["@fontsource/ibm-plex-sans-jp@5.3.2", "", {}, "sha512-ddUbEhQwY1Bnve3eOKWnHxYciVPytD2SWlO37PahSdm7kcgdA/PGnBeXOWyLRNpTEOHuBthDOfNAyO/nDqUEhw=="],
+
+    "@fontsource/zen-antique-soft": ["@fontsource/zen-antique-soft@5.3.2", "", {}, "sha512-33AZdJMJHVg7RmkWhK9831EWaN+4Gvfq4FtnkwkxOl27e8AsDKJ2kYIEkzL8lV9bbO+wcUAswq8tVv0/STqWWw=="],
+
+    "@fontsource/zen-kaku-gothic-new": ["@fontsource/zen-kaku-gothic-new@5.3.2", "", {}, "sha512-D4UUDvElaDcuuMmVooVkwfYOOsEl56T/W2DG7hj0YhM8telEXJVULVIzAg3ZEMkTHfN4QOVEvfrn47GOeSsmpQ=="],
+
+    "@fontsource/zen-old-mincho": ["@fontsource/zen-old-mincho@5.3.2", "", {}, "sha512-Fpzhjts1Qvcr18L/owGht3HtUTQ86AYwauI7rDJ51aC3OcmxVG9lnazHtKUPD2KL4tshJOph517bLMi0wQBKgg=="],
 
     "@hono/node-server": ["@hono/node-server@2.1.11", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog=="],
 

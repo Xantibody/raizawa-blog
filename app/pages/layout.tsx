@@ -1,5 +1,11 @@
 import type { FC, ReactNode } from "react";
 import { SITE_TITLE } from "../lib/config";
+// 書体は 4 つ。役割ごとに分けて、反復とコントラストを書体でも出す（docs/direction.md 第 4 節）
+import "@fontsource/zen-antique-soft/400.css";
+import "@fontsource/zen-old-mincho/400.css";
+import "@fontsource/zen-kaku-gothic-new/400.css";
+import "@fontsource/0xproto/400.css";
+import "@fontsource/ibm-plex-sans-jp/400.css";
 import "../style.css";
 
 const HamburgerIcon: FC = () => (
@@ -47,7 +53,7 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => (
               幅は style.css の .header-inner がページの Container に合わせる */}
           <div className="bg-base-100">
             <div className="header-inner mx-auto max-w-3xl px-phi-4 h-16 flex items-center justify-between">
-              <a href="/" className="text-phi-lg font-bold hover:text-primary transition-colors">
+              <a href="/" className="text-phi-lg font-heading hover:text-primary transition-colors">
                 {SITE_TITLE}
               </a>
               <label

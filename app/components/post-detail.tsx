@@ -76,7 +76,7 @@ const PostNav: FC<{
 // タイトルは本文の h2 (phi-2xl) より一段大きくする（コントラスト）
 const PostHeader: FC<{ meta: PostMeta }> = ({ meta }) => (
   <header className="mb-phi-5 pb-phi-5 border-b border-base-300">
-    <h1 className="text-phi-3xl font-bold mb-phi-1">{meta.title}</h1>
+    <h1 className="text-phi-3xl font-heading mb-phi-1">{meta.title}</h1>
     <MetaLine meta={meta} showUpdated />
     <TagList tags={meta.tags} />
   </header>

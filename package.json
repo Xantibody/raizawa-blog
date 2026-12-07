@@ -42,7 +42,7 @@
     "tailwindcss": "^4.1.18",
     "unified": "11.0.5",
     "unist-util-visit": "5.2.0",
-    "void": "1.13.0"
+    "void": "1.13.1"
   },
   "devDependencies": {
     "@types/mdast": "4.0.4",

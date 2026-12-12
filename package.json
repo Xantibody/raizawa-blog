@@ -27,7 +27,7 @@
     "@fontsource/zen-kaku-gothic-new": "5.3.2",
     "@fontsource/zen-old-mincho": "5.3.2",
     "@hono/node-server": "2.1.11",
-    "@ox-content/napi": "3.12.1",
+    "@ox-content/napi": "3.15.0",
     "@shikijs/transformers": "^3.21.0",
     "@tailwindcss/vite": "^4.1.18",
     "@void/react": "1.13.1",

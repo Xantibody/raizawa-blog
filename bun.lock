@@ -26,7 +26,7 @@
         "tailwindcss": "^4.1.18",
         "unified": "11.0.5",
         "unist-util-visit": "5.2.0",
-        "void": "1.16.0",
+        "void": "1.17.1",
       },
       "devDependencies": {
         "@types/mdast": "4.0.4",
@@ -603,15 +603,15 @@
 
     "@vitest/utils": ["@vitest/utils@5.1.2", "", { "dependencies": { "@vitest/pretty-format": "5.1.2", "convert-source-map": "^2.0.0", "tinyrainbow": "^3.2.0" } }, "sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ=="],
 
-    "@void/deploy-cloudflare": ["@void/deploy-cloudflare@1.16.0", "", { "dependencies": { "@void/deploy-core": "1.16.0", "jsonc-parser": "^3.3.1" } }, "sha512-0rOFNd3RiM9amP2BUsrdm9MiY9gp+uKnIwM7ZUBTF3N9DWbojCeyhFSOvZmUDZq1JnfUxaMhyMTohBpE83OoYQ=="],
+    "@void/deploy-cloudflare": ["@void/deploy-cloudflare@1.17.1", "", { "dependencies": { "@void/deploy-core": "1.17.1", "jsonc-parser": "^3.3.1" } }, "sha512-DikOcVOleLUnl8Jq6R36UzB03HiXM6v/g9jlFoBPoRRGLka6GcADHUzB6GYv2tUIHLbLVb16PDLL9pkxY6W3tA=="],
 
-    "@void/deploy-core": ["@void/deploy-core@1.16.0", "", {}, "sha512-iPthmwv/BSVex3lK65sSkc4t+NGj902KGmR/ER+7WHbypPP08Rr9kSkgnBdwCqOQZFTbmyxp2sImMwdAEPpZyw=="],
+    "@void/deploy-core": ["@void/deploy-core@1.17.1", "", {}, "sha512-o9DmFfj/yccWSwHkLSns7mBSxZMzV+If1eCZNt4uIePogg3WDvJS/GOOngCFbk0gFi/+h56NrmdohIudaXNuqA=="],
 
-    "@void/edge": ["@void/edge@1.16.0", "", { "dependencies": { "@void/deploy-core": "1.16.0" } }, "sha512-b14DOgItyUHG/UZo0WeG9VQZaEZV3pFa6E8QKrh3CZTvJ15V+q6/RHg0uPpfe5/gS/wlDjLdwB//MoW4uyuciA=="],
+    "@void/edge": ["@void/edge@1.17.1", "", { "dependencies": { "@void/deploy-core": "1.17.1" } }, "sha512-9Qi5SrP7PjXdneKtSLAFyk+CqTGTl8WnfyG5Q5ZVgcfD8ZSEU5GRMa30CPgGZ6n4bBQl2gHpT0hAcHpt5qiOAQ=="],
 
-    "@void/isr": ["@void/isr@1.16.0", "", { "dependencies": { "@cloudflare/workers-types": "^5.20261208.1", "@void/edge": "1.16.0" } }, "sha512-wCVDfNn2kOmeBa3TCX8d8OhYilemeeQ1MIfSlXvom59NmplTYBd5XgV37+OgyOfAFlX+AfYWopfSblAcff4OLA=="],
+    "@void/isr": ["@void/isr@1.17.1", "", { "dependencies": { "@cloudflare/workers-types": "^5.20261208.1", "@void/edge": "1.17.1" } }, "sha512-tuqTauD7Z9NYjVNE/AUHYzNQJhWEhh3VbREx012sBVQsGLT9k8ES0refnW0e31o4KF1RD+ly7XkilR/SXISfZA=="],
 
-    "@void/platform": ["@void/platform@1.16.0", "", { "dependencies": { "@void/deploy-core": "1.16.0", "pathslash": "^0.1.0" } }, "sha512-/XJ6F4M0UYOlsr3IualI4OpyE97V2k56HQlFLOjCRHytD8MS0BY4U4BmWzitdEJlYgMpCbriZA4vgPfUUVfoGg=="],
+    "@void/platform": ["@void/platform@1.17.1", "", { "dependencies": { "@void/deploy-core": "1.17.1", "pathslash": "^0.1.0" } }, "sha512-ijhBYUodKTvSLV9mqHsxVUXLnZBIo9UcxzvrHLlgLVufKx9paP4jNC7HnT/HHCuPsAesXYmnfwtK7svmYCtLKA=="],
 
     "@void/react": ["@void/react@1.17.1", "", { "dependencies": { "@vitejs/plugin-react": "^6.3.1" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "vite": "^8.0.0", "void": "1.17.1" } }, "sha512-UtHkKr++hsQWWkOllIVDULEs5kLL0o3GTlqJREX7NfjNNOS4Uc/QQrBS6EGCqVO64bKmkZ3BVc4BY2Svv5qfQA=="],
 
@@ -1139,7 +1139,7 @@
 
     "vitest": ["vitest@5.1.2", "", { "dependencies": { "@types/chai": "^5.2.2", "@vitest/mocker": "5.1.2", "chai": "^6.3.0", "es-module-lexer": "^2.3.2", "expect-type": "^1.4.0", "magic-string": "^1.4.5", "obug": "^3.0.0", "picomatch": "^4.0.7", "std-env": "^4.3.0", "tinybench": "^6.2.3", "tinyexec": "^1.3.1", "tinyglobby": "^0.2.17", "why-is-node-running": "3.2.1" }, "peerDependencies": { "@edge-runtime/vm": "*", "@opentelemetry/api": "^1.9.0", "@types/node": "^22.0.0 || >=24.0.0", "@vitest/browser-playwright": "5.1.2", "@vitest/browser-preview": "5.1.2", "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0", "@vitest/coverage-istanbul": "5.1.2", "@vitest/coverage-v8": "5.1.2", "@vitest/ui": "5.1.2", "happy-dom": "*", "jsdom": "*", "vite": "^6.4.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["@edge-runtime/vm", "@opentelemetry/api", "@types/node", "@vitest/browser-playwright", "@vitest/browser-preview", "@vitest/browser-webdriverio", "@vitest/coverage-istanbul", "@vitest/coverage-v8", "@vitest/ui", "happy-dom", "jsdom"], "bin": { "vitest": "./vitest.mjs" } }, "sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw=="],
 
-    "void": ["void@1.16.0", "", { "dependencies": { "@cloudflare/build-output-utils": "1.0.2", "@cloudflare/config": "1.1.1", "@cloudflare/runtime-types": "1.0.3", "@cloudflare/sandbox": "^1.0.3", "@cloudflare/test-server": "0.1.8", "@cloudflare/vite-plugin": "2.0.3", "@cloudflare/workers-auth": "^0.20.0", "@cloudflare/workers-types": "^5.20261208.1", "@cloudflare/workers-utils": "^0.64.0", "@napi-rs/keyring": "^2.1.2", "@void/deploy-cloudflare": "1.16.0", "@void/deploy-core": "1.16.0", "@void/edge": "1.16.0", "@void/isr": "1.16.0", "@void/platform": "1.16.0", "better-auth": "^1.7.30", "better-sqlite3": "^13.2.0", "blake3-jit": "^1.1.1", "cf": "1.1.0", "devalue": "^6.0.4", "drizzle-arktype": "^0.1.3", "drizzle-kit": "^0.31.11", "drizzle-orm": "^0.45.4", "drizzle-valibot": "^0.4.2", "drizzle-zod": "^0.8.3", "email-validator": "^2.0.4", "esbuild": "^0.28.2", "get-tsconfig": "^4.14.3", "gray-matter": "^4.0.3", "hono": "^4.13.26", "ignore": "^7.0.17", "jiti": "^2.7.0", "jose": "^6.3.0", "jsonc-parser": "^3.3.1", "mime": "^4.1.2", "miniflare": "5.20261208.1", "minimatch": "^11.0.11", "mysql2": "^3.26.6", "pg": "^8.23.1", "postal-mime": "^4.2.1", "proper-lockfile": "^4.1.2", "smol-toml": "^1.9.1", "terminal-link": "^5.0.0", "yaml": "^2.9.1" }, "peerDependencies": { "arktype": ">=2.0.0", "valibot": ">=1.0.0-beta.7", "vite": "^8.4.2", "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["arktype", "valibot", "zod"], "bin": { "void": "dist/cli/cli.mjs" } }, "sha512-VQFZ6C/AjEIOSEz4VDBDfxk9RTEhxl5TZroYjb0828cVmlJ4CpHWzzQdEtnqWSYyw7MwY+cKm3JFFHNAntj0uA=="],
+    "void": ["void@1.17.1", "", { "dependencies": { "@cloudflare/build-output-utils": "1.0.2", "@cloudflare/config": "1.1.1", "@cloudflare/runtime-types": "1.0.3", "@cloudflare/sandbox": "^1.0.3", "@cloudflare/test-server": "0.1.8", "@cloudflare/vite-plugin": "2.0.3", "@cloudflare/workers-auth": "^0.20.0", "@cloudflare/workers-types": "^5.20261208.1", "@cloudflare/workers-utils": "^0.64.0", "@napi-rs/keyring": "^2.1.2", "@void/deploy-cloudflare": "1.17.1", "@void/deploy-core": "1.17.1", "@void/edge": "1.17.1", "@void/isr": "1.17.1", "@void/platform": "1.17.1", "better-auth": "^1.7.30", "better-sqlite3": "^13.2.0", "blake3-jit": "^1.1.1", "cf": "1.1.0", "devalue": "^6.0.4", "drizzle-arktype": "^0.1.3", "drizzle-kit": "^0.31.11", "drizzle-orm": "^0.45.4", "drizzle-valibot": "^0.4.2", "drizzle-zod": "^0.8.3", "email-validator": "^2.0.4", "esbuild": "^0.28.2", "get-tsconfig": "^4.14.3", "gray-matter": "^4.0.3", "hono": "^4.13.26", "ignore": "^7.0.17", "jiti": "^2.7.0", "jose": "^6.3.0", "jsonc-parser": "^3.3.1", "mime": "^4.1.2", "miniflare": "5.20261208.1", "minimatch": "^11.0.11", "mysql2": "^3.26.6", "pg": "^8.23.1", "postal-mime": "^4.2.1", "proper-lockfile": "^4.1.2", "smol-toml": "^1.9.1", "terminal-link": "^5.0.0", "yaml": "^2.9.1" }, "peerDependencies": { "arktype": ">=2.0.0", "valibot": ">=1.0.0-beta.7", "vite": "^8.4.2", "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["arktype", "valibot", "zod"], "bin": { "void": "dist/cli/cli.mjs" } }, "sha512-b7UjeSiyHBPXAYLUJNuEXIp5B2Jh+mfzh87Rsfb3GThmAp3rjmIUgq7Lynq7PeH4RrSH131OVb2nTY0zMYm4Eg=="],
 
     "walk-up-path": ["walk-up-path@4.0.0", "", {}, "sha512-3hu+tD8YzSLGuFYtPRb48vdhKMi0KQV5sn+uWr8+7dMEq/2G/dtLrdDinkLjqq5TIbIBjYJ4Ax/n3YiaW7QM8A=="],
 

@@ -18,7 +18,7 @@ const lint: OxlintConfig = {
     node: true,
   },
   ignorePatterns: [
-    "dist",
+    "/dist",
     "node_modules",
     ".void",
     ".direnv",
@@ -287,5 +287,10 @@ export default defineConfig({
   ]),
   test: {
     exclude: ["**/node_modules/**", "**/.direnv/**"],
+    // Tests under test/dist read the build output, so it runs after `bun run build`, not with the rest
+    projects: [
+      { test: { name: "unit", exclude: ["test/dist/**"] } },
+      { test: { name: "dist", include: ["test/dist/**/*.test.ts"] } },
+    ],
   },
 });

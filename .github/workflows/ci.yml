@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # 珈琲の記録は別のサイトに増えて、ここへのpushを伴わない。日本時間の10時、15時、22時ごろに作り直す
+  schedule:
+    - cron: "17 1,6,13 * * *"
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -43,7 +47,8 @@ jobs:
 
   deploy:
     needs: checks
-    if: github.event_name == 'push'
+    # 手で走らせるときはブランチを選べるので、mainかどうかも見る
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read

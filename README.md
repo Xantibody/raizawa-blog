@@ -37,6 +37,8 @@ bun run dev
 bun run build
 ```
 
+珈琲の記録を `VITE_COFFEE_LOG_URL` のサイトから読む。値は devShell が渡し、読めなければビルドは止まる。
+
 ## Verify
 
 CI と同じ検査をまとめて走らせる。

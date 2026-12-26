@@ -39,6 +39,9 @@ const buildStaticUrls = (totalPages: number): string[] => [
   `  <url>
     <loc>${SITE_URL}/tag</loc>
   </url>`,
+  `  <url>
+    <loc>${SITE_URL}/coffee</loc>
+  </url>`,
 ];
 
 const buildPostUrls = (posts: PostMeta[]): string[] =>

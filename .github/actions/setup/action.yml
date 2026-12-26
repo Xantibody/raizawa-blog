@@ -22,6 +22,11 @@ runs:
       shell: bash
       run: nix profile add .#toolchain
 
+    # 手元ではflake.nixのdevShellが同じ値を渡す
+    - name: Point the build at the coffee log
+      shell: bash
+      run: echo "VITE_COFFEE_LOG_URL=https://coffee.r-aizawa.com" >> "${GITHUB_ENV}"
+
     - name: Cache bun dependencies
       uses: actions/cache@v4
       with:

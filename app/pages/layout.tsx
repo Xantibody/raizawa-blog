@@ -84,6 +84,9 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => (
             <a href="/tag">タグ</a>
           </li>
           <li>
+            <a href="/coffee">珈琲</a>
+          </li>
+          <li>
             <a href="/search">検索</a>
           </li>
         </ul>

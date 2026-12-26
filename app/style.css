@@ -24,6 +24,10 @@ html {
   --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "0xProto", "IBM Plex Sans JP", ui-monospace, SFMono-Regular, Consolas, monospace;
 
+  /* 珈琲の記録で、前の 1 杯から変えたところの色。
+     文字の茶色とも、リンクの primary とも見分けがつく青緑 */
+  --color-change: oklch(0.45 0.1 215);
+
   /* Golden Ratio (phi = 1.618) Design Tokens */
 
   /* Spacing: base = 1rem */

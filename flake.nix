@@ -162,6 +162,10 @@
         default = pkgs.mkShell {
           packages = [ (toolchain pkgs) ] ++ devTools pkgs;
 
+          # 珈琲の記録をビルド時に読む先。CIでは.github/actions/setupが渡す。
+          # 手元で動かした記録のサイトを読むときは、コマンドの前で上書きする
+          VITE_COFFEE_LOG_URL = "https://coffee.r-aizawa.com";
+
           shellHook = ''
             [ -f .textlintrc ] && unlink .textlintrc
             ln -s ${textlintrc pkgs} .textlintrc

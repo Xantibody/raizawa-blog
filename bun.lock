@@ -10,7 +10,7 @@
         "@fontsource/zen-antique-soft": "5.3.2",
         "@fontsource/zen-kaku-gothic-new": "5.3.2",
         "@fontsource/zen-old-mincho": "5.3.2",
-        "@hono/node-server": "2.1.13",
+        "@hono/node-server": "2.2.0",
         "@ox-content/napi": "3.16.4",
         "@shikijs/transformers": "^3.21.0",
         "@tailwindcss/vite": "^4.1.18",
@@ -185,7 +185,7 @@
 
     "@fontsource/zen-old-mincho": ["@fontsource/zen-old-mincho@5.3.2", "", {}, "sha512-Fpzhjts1Qvcr18L/owGht3HtUTQ86AYwauI7rDJ51aC3OcmxVG9lnazHtKUPD2KL4tshJOph517bLMi0wQBKgg=="],
 
-    "@hono/node-server": ["@hono/node-server@2.1.13", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw=="],
+    "@hono/node-server": ["@hono/node-server@2.2.0", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

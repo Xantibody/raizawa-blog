@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>Xantibody/renovate-config", "group:vitePlus"],
+  "mode": "full",
   "lockFileMaintenance": {
     "description": "個別の更新だけでは間接依存が古いまま残る。週1でlockごと引き直す",
     "enabled": true,

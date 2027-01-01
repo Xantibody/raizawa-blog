@@ -21,11 +21,11 @@
     "verify": "bun run format:check && vp check --no-fmt && bun run knip && bun run test"
   },
   "dependencies": {
-    "@fontsource/0xproto": "5.2.2",
-    "@fontsource/ibm-plex-sans-jp": "5.3.2",
-    "@fontsource/zen-antique-soft": "5.3.2",
-    "@fontsource/zen-kaku-gothic-new": "5.3.2",
-    "@fontsource/zen-old-mincho": "5.3.2",
+    "@fontsource/0xproto": "6.0.0",
+    "@fontsource/ibm-plex-sans-jp": "6.0.1",
+    "@fontsource/zen-antique-soft": "6.0.1",
+    "@fontsource/zen-kaku-gothic-new": "6.0.1",
+    "@fontsource/zen-old-mincho": "6.0.1",
     "@hono/node-server": "2.2.0",
     "@ox-content/napi": "3.16.4",
     "@shikijs/transformers": "^3.21.0",

@@ -9,7 +9,7 @@ const CategoryPosts: FC<Props> = ({ category, page }) => (
     basePath={`/category/${category}`}
     linkPrefix={`/category/${category}/posts/`}
     page={page}
-    header={<PageHeader mark={<CategoryMark category={category} />} title={category} showTitle />}
+    header={<PageHeader mark={<CategoryMark category={category} />} title={category} />}
   />
 );
 

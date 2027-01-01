@@ -9,7 +9,7 @@ const TagPosts: FC<Props> = ({ tag, page }) => (
     basePath={`/tag/${tag}`}
     linkPrefix={`/tag/${tag}/posts/`}
     page={page}
-    header={<PageHeader mark={<Tag className="mark" />} title={tag} showTitle />}
+    header={<PageHeader mark={<Tag className="mark" />} title={tag} />}
   />
 );
 

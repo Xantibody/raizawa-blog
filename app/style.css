@@ -1,24 +1,47 @@
 @import "tailwindcss" source("../app");
 /* <body> のクラスは void.config.ts の head.bodyAttrs に書いてあり、app/ の外にある */
 @source "../void.config.ts";
-/* 組み込みの light/dark は使っていなかったので出力ごと止める。
-   retro は生成りの地に濃い文字で、長文を読むのに向く */
+/* 組み込みのテーマは出力しない。色は下の自前のテーマ 1 つで決める */
 @plugin "daisyui" {
-  themes: retro --default;
+  themes: false;
 }
-/* retro の色のうち、地・文字・強調だけを差し替える。角の丸みや線の太さは retro のまま。
-   もとの茶の文字とピンクの強調は地と色味も明るさも近く、リンクが地に沈んでいた（明度比 1.5）。
-   文字を墨まで濃くし、強調を朱 1 色にして、目立つ所を 1 つに絞る（コントラスト）。
-   朱は地の上で文字にしても読める濃さにした（明度比 5.0） */
+/* 生成りの地に墨の文字、強調は朱 1 色。長文を読むための配色。
+   組み込みに近いものが無かった（autumn は地が灰色、retro は文字も強調も地に近い）ので自前で持つ。
+   朱は地の上で文字にしても読める濃さにしてある（明度比 5.0）。
+   角の丸みと線の太さは、これまで使っていた retro と同じ値 */
 @plugin "daisyui/theme" {
-  name: "retro";
+  name: "kinari";
   default: true;
+  color-scheme: light;
   --color-base-100: #f5f0e6;
   --color-base-200: #eae3d3;
   --color-base-300: #d5cbb6;
   --color-base-content: #2a2522;
   --color-primary: #b83a24;
   --color-primary-content: #ffffff;
+  /* ここから下は今のページでほとんど使っていない。朱と並べても喧嘩しない落ち着いた色にそろえた */
+  --color-secondary: #5f5750;
+  --color-secondary-content: #ffffff;
+  --color-accent: #2d6a49;
+  --color-accent-content: #ffffff;
+  --color-neutral: #2a2522;
+  --color-neutral-content: #f5f0e6;
+  --color-info: #2f6690;
+  --color-info-content: #ffffff;
+  --color-success: #2d6a49;
+  --color-success-content: #ffffff;
+  --color-warning: #a86512;
+  --color-warning-content: #ffffff;
+  --color-error: #a32a1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 html {

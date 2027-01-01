@@ -122,3 +122,15 @@ jobs:
         run: |
           bun scripts/dist-diff/print-comment.ts "${REPORT}" > "${BODY}"
           gh pr comment "${PR_NUMBER}" --body-file "${BODY}" --edit-last --create-if-none
+
+      # Renovateは全部のチェックが緑になると自分でmergeし、mergeはそのまま本番に出る。
+      # 読者に見える変化を誰も見ないまま出さないよう、赤にして止める。人は差分を読んでから手でmergeする
+      - name: Hold a Renovate PR whose output changed
+        if: github.event.pull_request.user.login == 'renovate[bot]'
+        env:
+          REPORT: ${{ runner.temp }}/report.json
+        run: |
+          if [ "$(jq .changed "${REPORT}")" != "false" ]; then
+            echo "::error::The output differs from main. Read the diff in the PR comment, then merge by hand."
+            exit 1
+          fi

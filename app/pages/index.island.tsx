@@ -1,13 +1,14 @@
 import type { FC, ReactNode } from "react";
-import { BookOpen, Coffee, Mars } from "lucide-react";
+import { BookOpen, Coffee } from "lucide-react";
 import { Container } from "../components/container";
 import { Logo } from "../components/marks";
 import { COFFEE_URL } from "../lib/config";
-import { PROFILE_AGE, PROFILE_IDS, PROFILE_NAME } from "../lib/profile";
+import { PROFILE_AGE, PROFILE_HANDLE, PROFILE_IDS, PROFILE_NAME } from "../lib/profile";
 
-// 左の列に項目の名前かマーク、右の列に中身。線は引かず、2 本の左端をそろえて見せる（整列）。
+// 左の列に項目の名前かマーク、右の列に中身。線は引かず、左は写真の左端に、
+// 右は写真の横の名前の左端にそろえて見せる（整列）。
 const ProfileRow: FC<{ children: ReactNode; mark: ReactNode }> = ({ children, mark }) => (
-  <li className="flex items-center py-phi-2 text-phi-lg font-heading">
+  <li className="flex items-center gap-phi-4 py-phi-2 text-phi-lg font-heading">
     <span className="flex w-phi-7 flex-none">{mark}</span>
     {children}
   </li>
@@ -44,19 +45,21 @@ const LinkRow: FC<{ href: string; mark: ReactNode; name: string; site: string }>
 const Home: FC = () => (
   <Container>
     <main data-home className="flex flex-col gap-phi-5">
-      {/* GitHub のアイコンと同じ写真。import した画像は配布物に入らないので public/ に置く。
-          すぐ下に名前があるので、読み上げでは飛ばす */}
-      <img src="/avatar.jpg" alt="" width={460} height={460} className="size-phi-8 rounded-full" />
+      <header className="flex items-center gap-phi-4">
+        {/* GitHub のアイコンと同じ写真。import した画像は配布物に入らないので public/ に置く。
+            すぐ横に名前があるので、読み上げでは飛ばす */}
+        <img
+          src="/avatar.jpg"
+          alt=""
+          width={460}
+          height={460}
+          className="size-phi-7 rounded-full"
+        />
+        <h1 className="text-phi-3xl font-heading">{PROFILE_HANDLE}</h1>
+      </header>
       <ul>
-        <ProfileRow mark={<FactLabel>name</FactLabel>}>
-          <h1 className="text-phi-2xl">{PROFILE_NAME}</h1>
-        </ProfileRow>
-        <ProfileRow mark={<FactLabel>age</FactLabel>}>
-          {PROFILE_AGE}
-          <span role="img" aria-label="男性" className="ml-phi-3">
-            <Mars className="mark" />
-          </span>
-        </ProfileRow>
+        <ProfileRow mark={<FactLabel>name</FactLabel>}>{PROFILE_NAME}</ProfileRow>
+        <ProfileRow mark={<FactLabel>age</FactLabel>}>{PROFILE_AGE}</ProfileRow>
       </ul>
       <ul>
         <ProfileRow mark={<BookOpen className="mark" />}>

@@ -20,7 +20,7 @@ const searchBox = `
 <pagefind-summary></pagefind-summary>
 <pagefind-results>
   <script type="text/pagefind-template">
-    <li class="${INDEX_ROW.row}">
+    <li class="flex ${INDEX_ROW.row}">
       <div class="${MARKED.row}">
         <span class="${MARKED.mark} ${INDEX_ROW.mark}"><svg class="mark"><use href="#mark-{{ meta.category }}"></use></svg></span>
         <div class="min-w-0">

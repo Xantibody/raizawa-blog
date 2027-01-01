@@ -86,6 +86,10 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => (
           <li>
             <a href="/search">検索</a>
           </li>
+          {/* 同じ配色の別サイト。ブログの中のページではないので最後に置く */}
+          <li>
+            <a href="https://coffee.r-aizawa.com/">珈琲の記録</a>
+          </li>
         </ul>
       </div>
     </div>

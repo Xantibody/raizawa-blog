@@ -4,25 +4,12 @@ import type { FileChange, PageChange, Report } from "./compare";
 const DIFF_BUDGET = 50_000;
 const LISTED_PAGES = 30;
 
-const HEADING = "### Preview";
+const HEADING = "### Output diff";
 
-const pageUrl = (previewUrl: string, path: string): string => {
-  const route = path.replace(/(?:^|\/)index\.html$/u, "").replace(/\.html$/u, "");
-  return `${previewUrl.replace(/\/$/u, "")}/${route}`;
-};
+const changeLine = ({ path, status }: FileChange): string => `- \`${path}\` (${status})`;
 
-const fileLine = ({ path, status }: FileChange): string => `- \`${path}\` (${status})`;
-
-const pageLine = (previewUrl: string, { path, status }: PageChange): string => {
-  // A removed page is not in the preview, so there is nothing to link to
-  if (status === "removed") {
-    return `- \`${path}\` (${status})`;
-  }
-  return `- [\`${path}\`](${pageUrl(previewUrl, path)}) (${status})`;
-};
-
-const pageList = (previewUrl: string, pages: readonly PageChange[]): string[] => {
-  const lines = pages.slice(0, LISTED_PAGES).map((change) => pageLine(previewUrl, change));
+const pageList = (pages: readonly PageChange[]): string[] => {
+  const lines = pages.slice(0, LISTED_PAGES).map((change) => changeLine(change));
   if (pages.length > LISTED_PAGES) {
     lines.push(`- and ${pages.length - LISTED_PAGES} more`);
   }
@@ -77,25 +64,22 @@ const diffBlocks = (pages: readonly PageChange[]): string[] => {
   ];
 };
 
-const unchangedComment = (): string =>
-  `${HEADING}\n\nThe output matches main, so there is no preview.\n`;
+const unchangedComment = (): string => `${HEADING}\n\nThe output matches main.\n`;
 
-const changedComment = (report: Report, previewUrl: string): string => {
-  const sections = [`${HEADING}\n\nThe output differs from main. Preview: ${previewUrl}`];
+const changedComment = (report: Report): string => {
+  const sections = [`${HEADING}\n\nThe output differs from main.`];
   if (report.files.length > 0) {
-    sections.push(["#### Changed files", "", ...report.files.map(fileLine)].join("\n"));
+    sections.push(
+      ["#### Changed files", "", ...report.files.map((change) => changeLine(change))].join("\n"),
+    );
   }
   if (report.pages.length > 0) {
     sections.push(
-      [
-        `#### Changed pages (${report.pages.length})`,
-        "",
-        ...pageList(previewUrl, report.pages),
-      ].join("\n"),
+      [`#### Changed pages (${report.pages.length})`, "", ...pageList(report.pages)].join("\n"),
       ["#### Text diff", ...diffBlocks(report.pages)].join("\n\n"),
     );
   }
   return `${sections.join("\n\n")}\n`;
 };
 
-export { changedComment, pageUrl, unchangedComment };
+export { changedComment, unchangedComment };

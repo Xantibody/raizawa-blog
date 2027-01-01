@@ -7,8 +7,9 @@ import { PROFILE_AGE, PROFILE_HANDLE, PROFILE_IDS, PROFILE_NAME } from "../lib/p
 
 // 左の列に項目の名前かマーク、右の列に中身。線は引かず、左は写真の左端に、
 // 右は写真の横の名前の左端にそろえて見せる（整列）。
+// 太い見出しの書体は写真の横の名前だけにして、中身は本文の書体にする（コントラスト）。
 const ProfileRow: FC<{ children: ReactNode; mark: ReactNode }> = ({ children, mark }) => (
-  <li className="flex items-center gap-phi-4 py-phi-2 text-phi-lg font-heading">
+  <li className="flex items-center gap-phi-4 py-phi-2 text-phi-lg font-body">
     <span className="flex w-phi-7 flex-none">{mark}</span>
     {children}
   </li>

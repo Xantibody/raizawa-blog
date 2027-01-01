@@ -30,7 +30,7 @@
     "@ox-content/napi": "3.16.4",
     "@shikijs/transformers": "^3.21.0",
     "@tailwindcss/vite": "^4.1.18",
-    "@void/react": "1.18.1",
+    "@void/react": "1.21.1",
     "daisyui": "^5.5.18",
     "gray-matter-es": "^0.2.1",
     "mdast-util-compact": "5.0.0",
@@ -42,7 +42,7 @@
     "tailwindcss": "^4.1.18",
     "unified": "11.0.5",
     "unist-util-visit": "5.2.0",
-    "void": "1.18.1"
+    "void": "1.21.1"
   },
   "devDependencies": {
     "@types/mdast": "4.0.4",

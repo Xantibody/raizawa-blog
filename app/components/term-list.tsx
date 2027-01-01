@@ -19,7 +19,7 @@ const TermList: FC<{ terms: Term[] }> = ({ terms }) => (
       .toSorted((termA, termB) => termB.count - termA.count)
       .map(({ count, href, mark, name }) => (
         <li key={href} className={`col-span-full grid grid-cols-subgrid ${INDEX_ROW.row}`}>
-          <Marked mark={mark} markClass={INDEX_ROW.mark}>
+          <Marked mark={mark}>
             <a href={href} className={`wrap-anywhere ${INDEX_ROW.link}`}>
               {name}
             </a>

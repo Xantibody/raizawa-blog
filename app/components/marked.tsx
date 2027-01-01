@@ -11,7 +11,7 @@ interface MarkedProps {
   children: ReactNode;
   // 無いときは文字だけを出す
   mark?: ReactNode;
-  // マークの側だけを変えるとき（薄くする、列の幅を決める）に足す
+  // マークの列の幅を決めるときに足す。文字と違う濃さにはしない
   markClass?: string;
 }
 

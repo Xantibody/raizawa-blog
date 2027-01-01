@@ -1,29 +1,45 @@
 import type { FC } from "react";
+import { groupByYear, splitDate } from "../lib/date";
 import type { PostMeta } from "../lib/posts";
-import { MetaLine, TagList } from "./post-meta";
+import { IndexRow } from "./index-row";
+import { CategoryMark } from "./marks";
 
 interface PostListProps {
-  posts: PostMeta[];
   // カテゴリ/タグ経由の記事URLもあるので、呼ぶ側が前置きを決める
-  linkPrefix?: string;
+  linkPrefix: string;
+  posts: PostMeta[];
+  // 1 つのカテゴリだけを並べる一覧では、どの行も同じマークになるので出さない
+  showCategory: boolean;
 }
 
-const PostList: FC<PostListProps> = ({ posts, linkPrefix = "/posts/" }) => (
-  <ul className="space-y-phi-5">
-    {posts.map((post) => (
-      <li key={post.slug}>
-        <div className="flex flex-col gap-phi-1">
-          <h2 className="text-phi-lg font-heading">
-            <a href={`${linkPrefix}${post.slug}`} className="hover:text-primary transition-colors">
-              {post.title}
-            </a>
-          </h2>
-          <MetaLine meta={post} />
-          <TagList tags={post.tags} />
-        </div>
-      </li>
+const LabelledCategory: FC<{ category: string }> = ({ category }) => (
+  <>
+    <CategoryMark category={category} />
+    <span className="sr-only">{category}</span>
+  </>
+);
+
+// 年はまとまりの見出し、日付は 1 件の補足。役割が違うので、大きさと書体も変える（コントラスト）。
+// 年と日付の左端はそろえて、上下で 1 つの日付に読めるようにする（整列）。
+const PostList: FC<PostListProps> = ({ linkPrefix, posts, showCategory }) => (
+  <div className="flex flex-col gap-phi-5">
+    {groupByYear(posts).map(([year, postsOfYear]) => (
+      <section key={year}>
+        <h2 className="text-phi-xl font-heading">{year}</h2>
+        <ul>
+          {postsOfYear.map((post) => (
+            <IndexRow
+              key={post.slug}
+              date={<time dateTime={post.createdAt}>{splitDate(post.createdAt).monthDay}</time>}
+              href={`${linkPrefix}${post.slug}`}
+              mark={showCategory && <LabelledCategory category={post.category} />}
+              title={post.title}
+            />
+          ))}
+        </ul>
+      </section>
     ))}
-  </ul>
+  </div>
 );
 
 export { PostList };

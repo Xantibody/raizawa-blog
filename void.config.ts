@@ -8,7 +8,7 @@ export default defineConfig({
   target: "node",
   output: "static",
   head: {
-    htmlAttrs: { lang: "ja", "data-theme": "retro" },
+    htmlAttrs: { lang: "ja", "data-theme": "kinari" },
     bodyAttrs: { class: "min-h-screen bg-base-100" },
     meta: [
       // eslint-disable-next-line unicorn/text-encoding-identifier-case -- the HTML label, not a Node encoding

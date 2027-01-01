@@ -1,68 +1,67 @@
 const FIRST_PAGE = 1;
 const SECOND_PAGE = 2;
 
-/**
- * Get the href for the previous page button.
- * Page 1 is at "/posts" and page 2+ is at "/posts/page/{n}".
- *
- * @param {number} currentPage - The current page number
- * @returns {string} The href string for the previous page
- */
-const getPrevHref = (currentPage: number): string => {
-  if (currentPage === SECOND_PAGE) {
-    return "/posts";
-  }
-  return `/posts/page/${currentPage - 1}`;
-};
+// 1 画面に収まる数にする。増やすと一覧が壁になる
+const POSTS_PER_PAGE = 10;
 
 /**
- * Get the href for a specific page number.
- * Page 1 is at "/posts" and page 2+ is at "/posts/page/{n}".
+ * Get the href of one page of a list.
+ * Page 1 is the list itself and page 2+ is at "{basePath}/page/{n}".
  *
- * @param {number} page - The page number to get the href for
- * @returns {string} The href string for the page
+ * @param {string} basePath - The list's own path, such as "/posts" or "/tag/Rust"
+ * @param {number} page - The page number
+ * @returns {string} The href of that page
  */
-const getPageHref = (page: number): string => {
+const getPageHref = (basePath: string, page: number): string => {
   if (page === FIRST_PAGE) {
-    return "/posts";
+    return basePath;
   }
-  return `/posts/page/${page}`;
+  return `${basePath}/page/${page}`;
+};
+
+const countPages = (total: number): number => Math.ceil(total / POSTS_PER_PAGE);
+
+const slicePage = <Item>(items: readonly Item[], page: number): Item[] => {
+  const start = (page - FIRST_PAGE) * POSTS_PER_PAGE;
+  return items.slice(start, start + POSTS_PER_PAGE);
 };
 
 /**
- * Generate page numbers with ellipsis for pagination display.
- * Always shows first, last, and pages within showRange of currentPage.
+ * Page numbers that need a "/page/{n}" route. Page 1 is the list itself, so it is left out.
  *
- * @param {number} currentPage - The current page number
- * @param {number} totalPages - The total number of pages
- * @param {number} showRange - Number of pages to show around current page (default: 1)
- * @returns {(number | string)[]} Array of page numbers and "..." strings
- *
- * @example
- * getPageNumbers(5, 10, 1) // [1, "...", 4, 5, 6, "...", 10]
- * getPageNumbers(1, 10, 1) // [1, 2, "...", 10]
- * getPageNumbers(10, 10, 1) // [1, "...", 9, 10]
+ * @param {number} total - The number of posts in the list
+ * @returns {number[]} The page numbers from 2 to the last one
  */
-const getPageNumbers = (
-  currentPage: number,
-  totalPages: number,
-  showRange = 1,
-): (number | string)[] => {
-  const pages: (number | string)[] = [];
+const getLaterPages = (total: number): number[] =>
+  Array.from(
+    { length: Math.max(countPages(total) - 1, 0) },
+    (_unused, index) => index + SECOND_PAGE,
+  );
 
-  for (let pageNum = FIRST_PAGE; pageNum <= totalPages; pageNum += 1) {
-    const isFirst = pageNum === FIRST_PAGE;
-    const isLast = pageNum === totalPages;
-    const isNearCurrent = Math.abs(pageNum - currentPage) <= showRange;
+interface Page<Item> {
+  currentPage: number;
+  posts: Item[];
+  totalPages: number;
+}
 
-    if (isFirst || isLast || isNearCurrent) {
-      pages.push(pageNum);
-    } else if (pages.at(-1) !== "...") {
-      pages.push("...");
-    }
+/**
+ * Cut one page out of a list.
+ *
+ * @param {readonly Item[]} items - The whole list
+ * @param {string | undefined} param - The page number as it is in the URL
+ * @returns {Page<Item> | undefined} The page, or undefined when the list has no such page
+ */
+const getPage = <Item>(
+  items: readonly Item[],
+  param: string | undefined = String(FIRST_PAGE),
+): Page<Item> | undefined => {
+  const currentPage = Number(param);
+  const totalPages = countPages(items.length);
+  if (!Number.isInteger(currentPage) || currentPage < FIRST_PAGE || currentPage > totalPages) {
+    return undefined;
   }
-
-  return pages;
+  return { currentPage, posts: slicePage(items, currentPage), totalPages };
 };
 
-export { getPageHref, getPageNumbers, getPrevHref };
+export type { Page };
+export { countPages, getLaterPages, getPage, getPageHref, POSTS_PER_PAGE };

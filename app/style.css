@@ -1,10 +1,47 @@
 @import "tailwindcss" source("../app");
 /* <body> のクラスは void.config.ts の head.bodyAttrs に書いてあり、app/ の外にある */
 @source "../void.config.ts";
-/* 組み込みの light/dark は使っていなかったので出力ごと止める。
-   retro は生成りの地に濃い文字で、長文を読むのに向く */
+/* 組み込みのテーマは出力しない。色は下の自前のテーマ 1 つで決める */
 @plugin "daisyui" {
-  themes: retro --default;
+  themes: false;
+}
+/* 生成りの地に墨の文字、強調は朱 1 色。長文を読むための配色。
+   組み込みに近いものが無かった（autumn は地が灰色、retro は文字も強調も地に近い）ので自前で持つ。
+   朱は地の上で文字にしても読める濃さにしてある（明度比 5.0）。
+   角の丸みと線の太さは、これまで使っていた retro と同じ値 */
+@plugin "daisyui/theme" {
+  name: "kinari";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f5f0e6;
+  --color-base-200: #eae3d3;
+  --color-base-300: #d5cbb6;
+  --color-base-content: #2a2522;
+  --color-primary: #b83a24;
+  --color-primary-content: #ffffff;
+  /* ここから下は今のページでほとんど使っていない。朱と並べても喧嘩しない落ち着いた色にそろえた */
+  --color-secondary: #5f5750;
+  --color-secondary-content: #ffffff;
+  --color-accent: #2d6a49;
+  --color-accent-content: #ffffff;
+  --color-neutral: #2a2522;
+  --color-neutral-content: #f5f0e6;
+  --color-info: #2f6690;
+  --color-info-content: #ffffff;
+  --color-success: #2d6a49;
+  --color-success-content: #ffffff;
+  --color-warning: #a86512;
+  --color-warning-content: #ffffff;
+  --color-error: #a32a1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 html {
@@ -73,6 +110,27 @@ html {
   /* Line Height */
   --leading-phi: 1.618;
   --leading-phi-tight: 1.382;
+}
+
+/* マークは隣の文字と同じ大きさで出し、線の太さはどこでもそろえる（反復）。
+   太さは、記事の題に出る本文の書体の縦線を測った中央値（24 の座標で 1.82）に合わせた */
+@layer components {
+  .mark {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    stroke-width: 1.8;
+  }
+
+  /* 明朝は、文字の中心が行の中心より少し下に来る。その分だけマークを下げて、中心を合わせる。
+     量は書体ごとに違い、画面の画素で測って決めた。ゴシックは合っているので動かさない */
+  .font-body .mark {
+    translate: 0 0.08em;
+  }
+
+  .font-heading .mark {
+    translate: 0 0.055em;
+  }
 }
 
 /* Article content styles */
@@ -292,6 +350,11 @@ body:has([data-wide]) .header-inner {
   @apply max-w-6xl;
 }
 
+/* トップは本文に名前を大きく出すので、左上の名前は消す。場所は残して、メニューを右端に保つ */
+body:has([data-home]) .site-name {
+  visibility: hidden;
+}
+
 /* TOC active link */
 .toc-link.active {
   @apply font-bold text-primary;
@@ -311,4 +374,53 @@ body:has([data-wide]) .header-inner {
   pre.shiki {
     font-size: 0.8rem;
   }
+}
+
+/* 検索。Pagefind の初期設定は白い箱と青い枠なので、サイトの色と書体に合わせる */
+.search {
+  --pf-background: transparent;
+  --pf-border: var(--color-secondary);
+  --pf-border-radius: 0;
+  --pf-font: var(--font-body);
+  --pf-hover: transparent;
+  --pf-input-font-size: var(--text-phi-lg);
+  --pf-input-height: var(--spacing-phi-6);
+  --pf-outline-focus: var(--color-primary);
+  --pf-skeleton: var(--color-base-200);
+  --pf-skeleton-shine: var(--color-base-100);
+  --pf-summary-font-size: var(--text-phi-xs);
+  --pf-text: var(--color-base-content);
+  --pf-text-muted: var(--color-secondary);
+  --pf-text-secondary: var(--color-secondary);
+}
+
+/* Pagefind は all: initial で文字の設定を消すので、戻す */
+.search pagefind-results {
+  color: inherit;
+  font: inherit;
+}
+
+/* Pagefind のセレクタは ID 3 つ分の強さがあり、!important でないと勝てない */
+.search .pf-input {
+  border-width: 0 0 1px !important;
+  padding-inline-start: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 虫めがねは見出しにあるので、欄の中では出さない */
+.search .pf-input-wrapper::before {
+  display: none !important;
+}
+
+.search pagefind-summary {
+  margin-block: var(--spacing-phi-4) var(--spacing-phi-2);
+}
+
+.search-excerpt {
+  @apply text-phi-xs opacity-70 truncate;
+}
+
+.search-excerpt mark {
+  background: var(--color-base-300);
+  color: inherit;
 }

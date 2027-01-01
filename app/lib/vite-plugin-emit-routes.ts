@@ -45,7 +45,6 @@ const emitRoutesPlugin = (paths: readonly string[]): Plugin => {
         );
       },
       order: "post",
-      sequential: true,
     },
 
     configResolved(config): void {

@@ -1,5 +1,5 @@
 // Prints the PR comment for a report from print-report.ts.
-// Usage: bun scripts/dist-diff/print-comment.ts <report.json> [preview URL]
+// Usage: bun scripts/dist-diff/print-comment.ts <report.json>
 import { readFileSync } from "node:fs";
 import type { Report } from "./compare";
 import { hasChanges } from "./compare";
@@ -16,9 +16,9 @@ const isReport = (value: unknown): value is Report =>
   Array.isArray(value.files) &&
   Array.isArray(value.pages);
 
-const [reportFile, previewUrl] = process.argv.slice(USER_ARGV_START);
+const [reportFile] = process.argv.slice(USER_ARGV_START);
 if (reportFile === undefined) {
-  console.error("usage: print-comment.ts <report.json> [preview URL]");
+  console.error("usage: print-comment.ts <report.json>");
   process.exit(1);
 }
 
@@ -31,8 +31,4 @@ if (!hasChanges(report)) {
   console.log(unchangedComment());
   process.exit(0);
 }
-if (previewUrl === undefined) {
-  console.error("the output changed, so the preview URL is required");
-  process.exit(1);
-}
-console.log(changedComment(report, previewUrl));
+console.log(changedComment(report));

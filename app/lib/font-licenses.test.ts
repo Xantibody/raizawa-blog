@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import { FONT_PACKAGES, buildFontLicenses, readPackageLicense } from "./font-licenses";
+import {
+  FONT_PACKAGES,
+  ICON_PACKAGE,
+  buildFontLicenses,
+  readPackageLicense,
+} from "./font-licenses";
 
 describe("buildFontLicenses", () => {
   it("should put every font's license under its package name", () => {
@@ -15,6 +20,10 @@ describe("buildFontLicenses", () => {
     for (const pkg of FONT_PACKAGES) {
       expect(readPackageLicense(pkg)).toContain("SIL Open Font License, Version 1.1");
     }
+  });
+
+  it("should carry the icons' ISC license as well", () => {
+    expect(buildFontLicenses(readPackageLicense)).toContain(`== ${ICON_PACKAGE} ==\n\nISC License`);
   });
 
   it("should list exactly the fonts the layout imports", () => {

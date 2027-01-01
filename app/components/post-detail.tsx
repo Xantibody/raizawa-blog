@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import { splitDate } from "../lib/date";
 import type { Post, PostMeta } from "../lib/posts";
 import { Breadcrumbs } from "./breadcrumbs";
 import type { Crumb } from "./breadcrumbs";
@@ -82,6 +83,17 @@ const PostHeader: FC<{ meta: PostMeta }> = ({ meta }) => (
   </header>
 );
 
+// 検索結果にも、記事一覧と同じマークと日付を出すために持たせる
+const searchAttributes = (meta: PostMeta): Record<`data-${string}`, string> => {
+  const { monthDay, year } = splitDate(meta.createdAt);
+  return {
+    "data-category": meta.category,
+    "data-date": `${year}/${monthDay}`,
+    "data-pagefind-body": "true",
+    "data-pagefind-meta": "category[data-category], date[data-date]",
+  };
+};
+
 interface PostDetailProps {
   breadcrumbs?: Crumb[];
   linkPrefix: string;
@@ -103,7 +115,7 @@ const PostDetail: FC<PostDetailProps> = ({
     <TocLayout items={post.toc}>
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       {/* Placed straight on the page background: there is only one surface */}
-      <article data-pagefind-body={pagefindBody || undefined}>
+      <article {...(pagefindBody && searchAttributes(post.meta))}>
         <PostHeader meta={post.meta} />
         <div className="prose-article" dangerouslySetInnerHTML={{ __html: post.html }}></div>
       </article>

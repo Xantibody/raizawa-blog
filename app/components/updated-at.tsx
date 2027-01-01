@@ -9,7 +9,7 @@ const UpdatedAt: FC<{
     return <></>;
   }
   return (
-    <span>
+    <span data-pagefind-ignore>
       {" "}
       (更新: <time>{toLocalDate(updatedAt)}</time>)
     </span>

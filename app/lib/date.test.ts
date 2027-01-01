@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { isSameDay, splitDate, toLocalDate } from "./date";
+import { ageOn, isSameDay, splitDate, toLocalDate } from "./date";
 
 describe("toLocalDate", () => {
   it("should format date without time", () => {
@@ -30,6 +30,22 @@ describe("splitDate", () => {
 
   it("should keep the written day late at night, whatever timezone builds it", () => {
     expect(splitDate("2024-12-31T23:30")).toEqual({ monthDay: "12/31", year: "2024" });
+  });
+});
+
+describe("ageOn", () => {
+  it("should go up on the birthday, not the day before", () => {
+    expect(ageOn("2000-06-15", new Date("2026-06-14T12:00:00+09:00"))).toBe(25);
+    expect(ageOn("2000-06-15", new Date("2026-06-15T12:00:00+09:00"))).toBe(26);
+  });
+
+  it("should not go up at the new year", () => {
+    expect(ageOn("2000-06-15", new Date("2027-01-01T12:00:00+09:00"))).toBe(26);
+  });
+
+  it("should count the day in JST", () => {
+    expect(ageOn("2000-06-15", new Date("2026-06-14T15:00:00Z"))).toBe(26);
+    expect(ageOn("2000-06-15", new Date("2026-06-14T14:59:59Z"))).toBe(25);
   });
 });
 

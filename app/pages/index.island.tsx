@@ -2,7 +2,8 @@ import type { FC, ReactNode } from "react";
 import { BookOpen, Coffee } from "lucide-react";
 import { Container } from "../components/container";
 import { Logo } from "../components/marks";
-import { PROFILE_FACTS, PROFILE_NAME, PROFILE_URLS } from "../lib/profile";
+import { COFFEE_URL } from "../lib/config";
+import { PROFILE_FACTS, PROFILE_IDS, PROFILE_NAME } from "../lib/profile";
 
 // 左の列に項目の名前かマーク、右の列に中身。線は引かず、2 本の左端をそろえて見せる（整列）。
 const ProfileRow: FC<{ children: ReactNode; mark: ReactNode }> = ({ children, mark }) => (
@@ -14,16 +15,28 @@ const ProfileRow: FC<{ children: ReactNode; mark: ReactNode }> = ({ children, ma
 
 const LINK_CLASS = "hover:text-primary transition-colors";
 
-const UrlRow: FC<{ href: string; mark: ReactNode }> = ({ href, mark }) => (
+// サイトの名前はマークで見せる。読み上げではマークが伝わらないので、名前も足す
+const LinkRow: FC<{ href: string; mark: ReactNode; name: string; site: string }> = ({
+  href,
+  mark,
+  name,
+  site,
+}) => (
   <ProfileRow mark={mark}>
-    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
-      {href.replaceAll(/^https:\/\/|\/$/gu, "")}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${site} ${name}`}
+      className={LINK_CLASS}
+    >
+      {name}
     </a>
   </ProfileRow>
 );
 
 // トップはプロフィール。記事は並べず、入口を 1 つだけ置く。
-// 本人のこと・URL・記事への入口の 3 つは、間をあけて分ける（近接）。
+// 本人のこと・外のサイト・記事への入口の 3 つは、間をあけて分ける（近接）。
 const Home: FC = () => (
   <Container>
     <main data-home className="flex flex-col gap-phi-5">
@@ -39,9 +52,29 @@ const Home: FC = () => (
         ))}
       </ul>
       <ul>
-        <UrlRow href={PROFILE_URLS.github} mark={<Logo name="github" />} />
-        <UrlRow href={PROFILE_URLS.zenn} mark={<Logo name="zenn" />} />
-        <UrlRow href={PROFILE_URLS.coffee} mark={<Coffee className="mark" />} />
+        <LinkRow
+          href={`https://x.com/${PROFILE_IDS.xTwitter}`}
+          mark={<Logo name="xTwitter" />}
+          name={PROFILE_IDS.xTwitter}
+          site="X"
+        />
+        <LinkRow
+          href={`https://github.com/${PROFILE_IDS.github}`}
+          mark={<Logo name="github" />}
+          name={PROFILE_IDS.github}
+          site="GitHub"
+        />
+        <LinkRow
+          href={`https://zenn.dev/${PROFILE_IDS.zenn}`}
+          mark={<Logo name="zenn" />}
+          name={PROFILE_IDS.zenn}
+          site="Zenn"
+        />
+        <ProfileRow mark={<Coffee className="mark" />}>
+          <a href={COFFEE_URL} className={LINK_CLASS}>
+            珈琲の記録
+          </a>
+        </ProfileRow>
       </ul>
       <ul>
         <ProfileRow mark={<BookOpen className="mark" />}>

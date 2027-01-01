@@ -15,4 +15,21 @@ const splitDate = (createdAt: string): { monthDay: string; year: string } => {
 const isSameDay = (dateA: string, dateB: string): boolean =>
   toLocalDate(dateA) === toLocalDate(dateB);
 
-export { isSameDay, splitDate, toLocalDate };
+// "sv" は日付を YYYY-MM-DD の形で出す
+const toIsoDate = (date: Date): string => date.toLocaleDateString("sv", { timeZone: TIMEZONE });
+
+/**
+ * Age in full years on a given day, counted in JST.
+ *
+ * @param {string} birthday - The birthday as "YYYY-MM-DD"
+ * @param {Date} today - The day to count the age on
+ * @returns {number} The age in full years
+ */
+const ageOn = (birthday: string, today: Date): number => {
+  const [birthYear = "", ...birthMonthDay] = birthday.split("-");
+  const [year = "", ...monthDay] = toIsoDate(today).split("-");
+  const beforeBirthday = monthDay.join("-") < birthMonthDay.join("-");
+  return Number(year) - Number(birthYear) - Number(beforeBirthday);
+};
+
+export { ageOn, isSameDay, splitDate, toLocalDate };

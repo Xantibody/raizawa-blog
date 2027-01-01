@@ -6,6 +6,20 @@
 @plugin "daisyui" {
   themes: retro --default;
 }
+/* retro の色のうち、地・文字・強調だけを差し替える。角の丸みや線の太さは retro のまま。
+   もとの茶の文字とピンクの強調は地と色味も明るさも近く、リンクが地に沈んでいた（明度比 1.5）。
+   文字を墨まで濃くし、強調を朱 1 色にして、目立つ所を 1 つに絞る（コントラスト）。
+   朱は地の上で文字にしても読める濃さにした（明度比 5.0） */
+@plugin "daisyui/theme" {
+  name: "retro";
+  default: true;
+  --color-base-100: #f5f0e6;
+  --color-base-200: #eae3d3;
+  --color-base-300: #d5cbb6;
+  --color-base-content: #2a2522;
+  --color-primary: #b83a24;
+  --color-primary-content: #ffffff;
+}
 
 html {
   scroll-behavior: smooth;

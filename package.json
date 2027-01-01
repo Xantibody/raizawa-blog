@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vp dev",
     "postinstall": "void prepare",
-    "build": "vp build && rm dist/client/404.html && pagefind --site dist/client",
+    "build": "vp build && rm dist/client/404.html && pagefind --site dist/client --exclude-selectors \"article header time, .header-anchor, .copy-button\"",
     "preview": "vp preview",
     "deploy": "cf deploy dist/client",
     "deploy:preview": "cf previews deploy dist/client",
@@ -33,6 +33,7 @@
     "@void/react": "1.21.1",
     "daisyui": "^5.5.18",
     "gray-matter-es": "^0.2.1",
+    "lucide-react": "1.98.0",
     "mdast-util-compact": "5.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

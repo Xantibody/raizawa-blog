@@ -15,7 +15,7 @@ const head = defineHead(() =>
   pageHead({
     description: "タグ一覧",
     ogUrl: `${SITE_URL}/tag`,
-    title: `タグ一覧 - ${SITE_TITLE}`,
+    title: `タグ - ${SITE_TITLE}`,
   }),
 );
 

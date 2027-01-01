@@ -1,6 +1,7 @@
 import { matter } from "gray-matter-es";
 import gitTimestamps from "virtual:git-timestamps";
 import { renderMarkdown } from "./markdown";
+import { countPages } from "./pagination";
 import type { TocItem } from "./toc";
 
 // Type definitions
@@ -212,19 +213,7 @@ const getAdjacentPosts = (slug: string, options?: AdjacentPostsOptions): Adjacen
   return { next: posts[index - 1], prev: posts[index + 1] };
 };
 
-const POSTS_PER_PAGE = 5;
-
-const getTotalPages = (): number => {
-  const posts = getAllPosts();
-  return Math.ceil(posts.length / POSTS_PER_PAGE);
-};
-
-const getPostsForPage = (page: number): PostMeta[] => {
-  const posts = getAllPosts();
-  const start = (page - 1) * POSTS_PER_PAGE;
-  const end = start + POSTS_PER_PAGE;
-  return posts.slice(start, end);
-};
+const getTotalPages = (): number => countPages(getAllPosts().length);
 
 export type { Post, PostMeta };
 export {
@@ -234,7 +223,6 @@ export {
   getPostBySlug,
   getPostsByCategory,
   getPostsByTag,
-  getPostsForPage,
   getTags,
   getTotalPages,
   isValidParam,

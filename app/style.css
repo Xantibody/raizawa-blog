@@ -112,6 +112,26 @@ html {
   --leading-phi-tight: 1.382;
 }
 
+/* マークは隣の文字と同じ大きさで出し、線の太さはどこでもそろえる（反復） */
+@layer components {
+  .mark {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    stroke-width: 1.6;
+  }
+
+  /* 明朝は、文字の中心が行の中心より少し下に来る。その分だけマークを下げて、中心を合わせる。
+     量は書体ごとに違い、画面の画素で測って決めた。ゴシックは合っているので動かさない */
+  .font-body .mark {
+    translate: 0 0.08em;
+  }
+
+  .font-heading .mark {
+    translate: 0 0.055em;
+  }
+}
+
 /* Article content styles */
 @layer components {
   .prose-article {
@@ -329,6 +349,11 @@ body:has([data-wide]) .header-inner {
   @apply max-w-6xl;
 }
 
+/* トップは本文に名前を大きく出すので、左上の名前は消す。場所は残して、メニューを右端に保つ */
+body:has([data-home]) .site-name {
+  visibility: hidden;
+}
+
 /* TOC active link */
 .toc-link.active {
   @apply font-bold text-primary;
@@ -348,4 +373,53 @@ body:has([data-wide]) .header-inner {
   pre.shiki {
     font-size: 0.8rem;
   }
+}
+
+/* 検索。Pagefind の初期設定は白い箱と青い枠なので、サイトの色と書体に合わせる */
+.search {
+  --pf-background: transparent;
+  --pf-border: var(--color-secondary);
+  --pf-border-radius: 0;
+  --pf-font: var(--font-body);
+  --pf-hover: transparent;
+  --pf-input-font-size: var(--text-phi-lg);
+  --pf-input-height: var(--spacing-phi-6);
+  --pf-outline-focus: var(--color-primary);
+  --pf-skeleton: var(--color-base-200);
+  --pf-skeleton-shine: var(--color-base-100);
+  --pf-summary-font-size: var(--text-phi-xs);
+  --pf-text: var(--color-base-content);
+  --pf-text-muted: var(--color-secondary);
+  --pf-text-secondary: var(--color-secondary);
+}
+
+/* Pagefind は all: initial で文字の設定を消すので、戻す */
+.search pagefind-results {
+  color: inherit;
+  font: inherit;
+}
+
+/* Pagefind のセレクタは ID 3 つ分の強さがあり、!important でないと勝てない */
+.search .pf-input {
+  border-width: 0 0 1px !important;
+  padding-inline-start: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 虫めがねは見出しにあるので、欄の中では出さない */
+.search .pf-input-wrapper::before {
+  display: none !important;
+}
+
+.search pagefind-summary {
+  margin-block: var(--spacing-phi-4) var(--spacing-phi-2);
+}
+
+.search-excerpt {
+  @apply text-phi-xs opacity-70 truncate;
+}
+
+.search-excerpt mark {
+  background: var(--color-base-300);
+  color: inherit;
 }

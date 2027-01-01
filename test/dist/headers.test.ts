@@ -24,13 +24,11 @@ const parseHeaders = (text: string): Map<string, Map<string, string>> => {
 };
 
 describe("dist/client/_headers", () => {
-  it("should let browsers keep hashed assets for a year without revalidating", () => {
+  it("should let browsers reuse assets while reading, and forget a cached 404 within an hour", () => {
     expect(existsSync(headersFile), "dist/client/_headers is missing").toBe(true);
 
     const rules = parseHeaders(readFileSync(headersFile, "utf8"));
 
-    expect(rules.get("/assets/*")?.get("cache-control")).toBe(
-      "public, max-age=31536000, immutable",
-    );
+    expect(rules.get("/assets/*")?.get("cache-control")).toBe("public, max-age=3600");
   });
 });

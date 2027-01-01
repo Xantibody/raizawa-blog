@@ -5,17 +5,17 @@
 @plugin "daisyui" {
   themes: false;
 }
-/* 生成りの地に墨の文字、強調は朱 1 色。長文を読むための配色。
+/* 白い地に墨の文字、紙（カード）は生成り、強調は朱 1 色。長文を読むための配色。
    組み込みに近いものが無かった（autumn は地が灰色、retro は文字も強調も地に近い）ので自前で持つ。
-   朱は地の上で文字にしても読める濃さにしてある（明度比 5.0）。
+   朱は地の上で文字にしても読める濃さにしてある（明度比 5.7）。
    角の丸みと線の太さは、これまで使っていた retro と同じ値 */
 @plugin "daisyui/theme" {
   name: "kinari";
   default: true;
   color-scheme: light;
-  --color-base-100: #f5f0e6;
-  --color-base-200: #eae3d3;
-  --color-base-300: #d5cbb6;
+  --color-base-100: #ffffff;
+  --color-base-200: #eee7d8;
+  --color-base-300: #d9d0bd;
   --color-base-content: #2a2522;
   --color-primary: #b83a24;
   --color-primary-content: #ffffff;
@@ -25,7 +25,7 @@
   --color-accent: #2d6a49;
   --color-accent-content: #ffffff;
   --color-neutral: #2a2522;
-  --color-neutral-content: #f5f0e6;
+  --color-neutral-content: #ffffff;
   --color-info: #2f6690;
   --color-info-content: #ffffff;
   --color-success: #2d6a49;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ageOn, isSameDay, splitDate, toLocalDate } from "./date";
+import { ageOn, groupByYear, isSameDay, splitDate, toLocalDate } from "./date";
 
 describe("toLocalDate", () => {
   it("should format date without time", () => {
@@ -46,6 +46,18 @@ describe("ageOn", () => {
   it("should count the day in JST", () => {
     expect(ageOn("2000-06-15", new Date("2026-06-14T15:00:00Z"))).toBe(26);
     expect(ageOn("2000-06-15", new Date("2026-06-14T14:59:59Z"))).toBe(25);
+  });
+});
+
+describe("groupByYear", () => {
+  it("should keep the order of the years and of the items in them", () => {
+    const [newest, newer, old] = ["2026-01-02T00:10", "2026-01-01T00:10", "2025-12-31T23:50"].map(
+      (createdAt) => ({ createdAt }),
+    );
+    expect(groupByYear([newest, newer, old].filter((item) => item !== undefined))).toEqual([
+      ["2026", [newest, newer]],
+      ["2025", [old]],
+    ]);
   });
 });
 

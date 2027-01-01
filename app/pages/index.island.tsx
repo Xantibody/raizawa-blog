@@ -1,22 +1,29 @@
 import type { FC, ReactNode } from "react";
 import { BookOpen, Coffee } from "lucide-react";
 import { Container } from "../components/container";
+import { MARKED, Marked } from "../components/marked";
 import { Logo } from "../components/marks";
 import { COFFEE_URL } from "../lib/config";
 import { PROFILE_AGE, PROFILE_HANDLE, PROFILE_IDS, PROFILE_NAME } from "../lib/profile";
 
-// 左の列に項目の名前かマーク、右の列に中身。線は引かず、左は写真の左端に、
-// 右は写真の横の名前の左端にそろえて見せる（整列）。
+// 左の列に項目の名前かマーク、右の列に中身。左は右端、右は左端をそろえて、写真の横の
+// 名前から下まで 1 本の見えない縦線を通す（整列）。左の列の幅は写真と同じ。
 // 太い見出しの書体は写真の横の名前だけにして、中身は本文の書体にする（コントラスト）。
-const ProfileRow: FC<{ children: ReactNode; mark: ReactNode }> = ({ children, mark }) => (
-  <li className="flex items-center gap-phi-4 py-phi-2 text-phi-lg font-body">
-    <span className="flex w-phi-7 flex-none">{mark}</span>
+const ROW_CLASS = "py-phi-2 text-phi-lg font-body";
+
+const FactRow: FC<{ children: ReactNode; label: string }> = ({ children, label }) => (
+  <li className={`${MARKED.row} ${ROW_CLASS}`}>
+    <span className="w-phi-7 flex-none text-right text-phi-base font-sans opacity-70">{label}</span>
     {children}
   </li>
 );
 
-const FactLabel: FC<{ children: string }> = ({ children }) => (
-  <span className="text-phi-base font-sans opacity-70">{children}</span>
+const ProfileRow: FC<{ children: ReactNode; mark: ReactNode }> = ({ children, mark }) => (
+  <li className={ROW_CLASS}>
+    <Marked mark={mark} markClass="w-phi-7 justify-end">
+      {children}
+    </Marked>
+  </li>
 );
 
 const LINK_CLASS = "hover:text-primary transition-colors";
@@ -46,7 +53,7 @@ const LinkRow: FC<{ href: string; mark: ReactNode; name: string; site: string }>
 const Home: FC = () => (
   <Container>
     <main data-home className="flex flex-col gap-phi-5">
-      <header className="flex items-center gap-phi-4">
+      <header className="flex items-center gap-phi-3">
         {/* GitHub のアイコンと同じ写真。import した画像は配布物に入らないので public/ に置く。
             すぐ横に名前があるので、読み上げでは飛ばす */}
         <img
@@ -59,8 +66,8 @@ const Home: FC = () => (
         <h1 className="text-phi-3xl font-heading">{PROFILE_HANDLE}</h1>
       </header>
       <ul>
-        <ProfileRow mark={<FactLabel>name</FactLabel>}>{PROFILE_NAME}</ProfileRow>
-        <ProfileRow mark={<FactLabel>age</FactLabel>}>{PROFILE_AGE}</ProfileRow>
+        <FactRow label="name">{PROFILE_NAME}</FactRow>
+        <FactRow label="age">{PROFILE_AGE}</FactRow>
       </ul>
       <ul>
         <ProfileRow mark={<BookOpen className="mark" />}>

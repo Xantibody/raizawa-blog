@@ -1,29 +1,38 @@
 import type { FC, ReactNode } from "react";
+import { Marked } from "./marked";
 
 interface IndexRowProps {
+  // 名前のすぐ右に付ける補足（件数）
+  count?: ReactNode;
+  // いちばん左の列に置く日付
+  date?: ReactNode;
   href: string;
   mark?: ReactNode;
-  note: ReactNode;
   title: string;
 }
 
-const hasMark = (mark: ReactNode): boolean => mark !== undefined && mark !== false;
+// 検索結果は Pagefind のテンプレートで組むので、クラスだけ共有して同じ見た目にする（反復）
+const INDEX_ROW = {
+  count: "text-phi-xs font-sans opacity-70",
+  date: "flex-none text-phi-xs font-sans tabular-nums opacity-70",
+  link: "hover:text-primary transition-colors",
+  mark: "opacity-70",
+  row: "flex items-baseline gap-phi-4 py-phi-3 text-phi-lg font-body",
+} as const;
 
 // 記事・カテゴリ・タグの一覧の 1 行。どれも同じ形で出す（反復）。
-// 枠も区切り線も使わず、マーク・名前・補足の 3 つの左右の端をそろえて列に見せる（整列）。
-const IndexRow: FC<IndexRowProps> = ({ href, mark, note, title }) => (
-  <li className="flex items-baseline gap-phi-4 py-phi-3">
-    {hasMark(mark) && (
-      // 題が 2 行に折れても、マークは 1 行目の高さに置く
-      <span className="flex h-[1lh] items-center self-start text-phi-lg opacity-70">{mark}</span>
-    )}
-    <h2 className="flex-1 text-phi-lg font-body">
-      <a href={href} className="hover:text-primary transition-colors">
+// 日付と件数は題の補足なので、題のすぐ横に置く（近接）。画面の反対側まで離すと、
+// どの題のものか目で追えなくなる。
+const IndexRow: FC<IndexRowProps> = ({ count, date, href, mark, title }) => (
+  <li className={INDEX_ROW.row}>
+    {date !== undefined && <span className={`w-phi-6 ${INDEX_ROW.date}`}>{date}</span>}
+    <Marked mark={mark} markClass={INDEX_ROW.mark}>
+      <a href={href} className={INDEX_ROW.link}>
         {title}
       </a>
-    </h2>
-    <span className="text-phi-xs opacity-70">{note}</span>
+      {count !== undefined && <span className={INDEX_ROW.count}>{count}</span>}
+    </Marked>
   </li>
 );
 
-export { IndexRow };
+export { INDEX_ROW, IndexRow };

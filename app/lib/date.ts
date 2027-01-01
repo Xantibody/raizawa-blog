@@ -12,6 +12,11 @@ const splitDate = (createdAt: string): { monthDay: string; year: string } => {
   return { monthDay: `${Number(month)}/${Number(day)}`, year };
 };
 
+// 並び順は変えずに、年ごとに分ける
+const groupByYear = <Item extends { createdAt: string }>(items: Item[]): [string, Item[]][] => [
+  ...Map.groupBy(items, ({ createdAt }) => splitDate(createdAt).year),
+];
+
 const isSameDay = (dateA: string, dateB: string): boolean =>
   toLocalDate(dateA) === toLocalDate(dateB);
 
@@ -32,4 +37,4 @@ const ageOn = (birthday: string, today: Date): number => {
   return Number(year) - Number(birthYear) - Number(beforeBirthday);
 };
 
-export { ageOn, isSameDay, splitDate, toLocalDate };
+export { ageOn, groupByYear, isSameDay, splitDate, toLocalDate };

@@ -16,14 +16,14 @@ const TermList: FC<{ terms: Term[] }> = ({ terms }) => (
       .map((term) => (
         <IndexRow
           key={term.href}
-          href={term.href}
-          mark={term.mark}
-          note={
+          count={
             <>
               {term.count}
               <span className="sr-only">件の記事</span>
             </>
           }
+          href={term.href}
+          mark={term.mark}
           title={term.name}
         />
       ))}

@@ -1,5 +1,6 @@
 import type { FC, ReactNode } from "react";
 import { BookOpen, Coffee, Menu, Search, Shapes, Tag } from "lucide-react";
+import { Marked } from "../components/marked";
 import { COFFEE_URL, SITE_TITLE } from "../lib/config";
 // 書体は 4 つ。役割ごとに分けて、反復とコントラストを書体でも出す（docs/direction.md 第 4 節）
 import "@fontsource/zen-antique-soft/400.css";
@@ -70,17 +71,15 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => (
         <ul className="menu bg-base-200 min-h-full w-80 p-phi-4">
           {MENU.map(({ Mark, href, label }) => (
             <li key={href}>
-              <a href={href} className="gap-phi-4 text-phi-base">
-                <Mark className="mark text-phi-lg" />
-                {label}
+              <a href={href} className="text-phi-base">
+                <Marked mark={<Mark className="mark text-phi-lg" />}>{label}</Marked>
               </a>
             </li>
           ))}
           {/* 同じ配色の別サイト。ブログの中のページではないので、間をあけて最後に置く（近接） */}
           <li className="mt-phi-5">
-            <a href={COFFEE_URL} className="gap-phi-4 text-phi-base">
-              <Coffee className="mark text-phi-lg" />
-              珈琲の記録
+            <a href={COFFEE_URL} className="text-phi-base">
+              <Marked mark={<Coffee className="mark text-phi-lg" />}>珈琲の記録</Marked>
             </a>
           </li>
         </ul>

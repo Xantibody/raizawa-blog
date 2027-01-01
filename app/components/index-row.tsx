@@ -17,7 +17,7 @@ const IndexRow: FC<IndexRowProps> = ({ href, mark, note, title }) => (
       // 題が 2 行に折れても、マークは 1 行目の高さに置く
       <span className="flex h-[1lh] items-center self-start text-phi-lg opacity-70">{mark}</span>
     )}
-    <h2 className="flex-1 text-phi-lg font-heading">
+    <h2 className="flex-1 text-phi-lg font-body">
       <a href={href} className="hover:text-primary transition-colors">
         {title}
       </a>

@@ -1,0 +1,4 @@
+# AIDEV-NOTE: not a year with immutable, though the names are hashed: Cloudflare puts this header on a 404
+# too, and while a deploy spreads, new HTML can ask a location still on the old version for a new file
+/assets/*
+  Cache-Control: public, max-age=3600

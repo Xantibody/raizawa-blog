@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { isSameDay, toLocalDate } from "./date";
+import { isSameDay, splitDate, toLocalDate } from "./date";
 
 describe("toLocalDate", () => {
   it("should format date without time", () => {
@@ -20,6 +20,16 @@ describe("toLocalDate", () => {
 
   it("should format JST end of day boundary", () => {
     expect(toLocalDate("2024-01-15T23:59:59+09:00")).toBe("2024/1/15");
+  });
+});
+
+describe("splitDate", () => {
+  it("should split a date into the year and the month/day", () => {
+    expect(splitDate("2024-01-05T03:07")).toEqual({ monthDay: "1/5", year: "2024" });
+  });
+
+  it("should keep the written day late at night, whatever timezone builds it", () => {
+    expect(splitDate("2024-12-31T23:30")).toEqual({ monthDay: "12/31", year: "2024" });
   });
 });
 

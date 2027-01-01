@@ -18,7 +18,7 @@ const head = defineHead(() =>
   pageHead({
     description: "カテゴリ一覧",
     ogUrl: `${SITE_URL}/category`,
-    title: `カテゴリ一覧 - ${SITE_TITLE}`,
+    title: `カテゴリ - ${SITE_TITLE}`,
   }),
 );
 

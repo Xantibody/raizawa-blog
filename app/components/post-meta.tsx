@@ -2,8 +2,7 @@ import type { FC } from "react";
 import type { PostMeta } from "../lib/posts";
 import { UpdatedAt } from "./updated-at";
 
-// 一覧と記事ヘッダーで同じ部品を使う（反復）。
-// 以前は区切りが縦線と「•」、タグの色も画面ごとに違っていた。
+// 記事ヘッダーの日付・カテゴリ・タグ。一覧はマークと日付だけにしたので、ここでしか使わない。
 const MetaLine: FC<{ meta: PostMeta; showUpdated?: boolean }> = ({ meta, showUpdated = false }) => (
   <div className="text-phi-xs opacity-70 flex flex-wrap items-center gap-phi-2">
     <time>{new Date(meta.createdAt).toLocaleDateString("ja-JP")}</time>

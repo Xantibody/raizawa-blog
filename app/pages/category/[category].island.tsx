@@ -1,17 +1,16 @@
 import type { FC } from "react";
-import { Container } from "../../components/container";
+import { CategoryMark } from "../../components/marks";
 import { PageHeader } from "../../components/page-header";
-import { PostList } from "../../components/post-list";
+import { PostIndex } from "../../components/post-index";
 import type { Props } from "./[category].server";
 
-const CategoryPosts: FC<Props> = ({ category, posts }) => (
-  <Container>
-    <PageHeader title={category} />
-
-    <main>
-      <PostList posts={posts} linkPrefix={`/category/${category}/posts/`} />
-    </main>
-  </Container>
+const CategoryPosts: FC<Props> = ({ category, page }) => (
+  <PostIndex
+    basePath={`/category/${category}`}
+    linkPrefix={`/category/${category}/posts/`}
+    page={page}
+    header={<PageHeader mark={<CategoryMark category={category} />} title={category} showTitle />}
+  />
 );
 
 export default CategoryPosts;

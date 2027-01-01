@@ -1,28 +1,50 @@
 import type { FC } from "react";
+import { splitDate } from "../lib/date";
 import type { PostMeta } from "../lib/posts";
-import { MetaLine, TagList } from "./post-meta";
+import { IndexRow } from "./index-row";
+import { CategoryMark } from "./marks";
 
 interface PostListProps {
-  posts: PostMeta[];
   // カテゴリ/タグ経由の記事URLもあるので、呼ぶ側が前置きを決める
-  linkPrefix?: string;
+  linkPrefix: string;
+  posts: PostMeta[];
+  // 1 つのカテゴリだけを並べる一覧では、どの行も同じマークになるので出さない
+  showCategory: boolean;
 }
 
-const PostList: FC<PostListProps> = ({ posts, linkPrefix = "/posts/" }) => (
-  <ul className="space-y-phi-5">
-    {posts.map((post) => (
-      <li key={post.slug}>
-        <div className="flex flex-col gap-phi-1">
-          <h2 className="text-phi-lg font-heading">
-            <a href={`${linkPrefix}${post.slug}`} className="hover:text-primary transition-colors">
-              {post.title}
-            </a>
-          </h2>
-          <MetaLine meta={post} />
-          <TagList tags={post.tags} />
-        </div>
-      </li>
-    ))}
+// 年は変わり目に 1 回だけ、日付の列の上に置く
+const startsYear = (posts: PostMeta[], index: number): boolean => {
+  const [previous, current] = [posts[index - 1], posts[index]];
+  return (
+    current !== undefined &&
+    (previous === undefined ||
+      splitDate(previous.createdAt).year !== splitDate(current.createdAt).year)
+  );
+};
+
+const LabelledCategory: FC<{ category: string }> = ({ category }) => (
+  <>
+    <CategoryMark category={category} />
+    <span className="sr-only">{category}</span>
+  </>
+);
+
+const PostList: FC<PostListProps> = ({ linkPrefix, posts, showCategory }) => (
+  <ul>
+    {posts.flatMap((post, index) => [
+      startsYear(posts, index) && (
+        <li key={`year-${post.slug}`} className="text-right text-phi-xs opacity-70">
+          {splitDate(post.createdAt).year}
+        </li>
+      ),
+      <IndexRow
+        key={post.slug}
+        href={`${linkPrefix}${post.slug}`}
+        mark={showCategory && <LabelledCategory category={post.category} />}
+        note={<time dateTime={post.createdAt}>{splitDate(post.createdAt).monthDay}</time>}
+        title={post.title}
+      />,
+    ])}
   </ul>
 );
 

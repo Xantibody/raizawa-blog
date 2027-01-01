@@ -112,6 +112,16 @@ html {
   --leading-phi-tight: 1.382;
 }
 
+/* マークは隣の文字と同じ大きさで出し、線の太さはどこでもそろえる（反復） */
+@layer components {
+  .mark {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    stroke-width: 1.6;
+  }
+}
+
 /* Article content styles */
 @layer components {
   .prose-article {
@@ -327,6 +337,11 @@ pre.shiki .line.highlighted.warning {
    目次のある記事は Container が max-w-6xl になるので、それに合わせる */
 body:has([data-wide]) .header-inner {
   @apply max-w-6xl;
+}
+
+/* トップは本文に名前を大きく出すので、左上の名前は消す。場所は残して、メニューを右端に保つ */
+body:has([data-home]) .site-name {
+  visibility: hidden;
 }
 
 /* TOC active link */

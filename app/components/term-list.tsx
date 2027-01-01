@@ -1,25 +1,32 @@
-import type { FC } from "react";
+import type { FC, ReactNode } from "react";
+import { IndexRow } from "./index-row";
 
 interface Term {
   count: number;
   href: string;
+  mark?: ReactNode;
   name: string;
 }
 
-// カテゴリ一覧とタグ一覧。記事一覧と同じ「見出し + 薄い補足」の形にそろえる（反復）。
-// 以前はカードに入れていたが、並びを見せるだけの箱だったので外した。
+// カテゴリ一覧とタグ一覧。多い順に並べて、よく書いているものを位置で見せる。
 const TermList: FC<{ terms: Term[] }> = ({ terms }) => (
-  <ul className="space-y-phi-5">
-    {terms.map((term) => (
-      <li key={term.href} className="flex flex-col gap-phi-1">
-        <h2 className="text-phi-lg font-heading">
-          <a href={term.href} className="hover:text-primary transition-colors">
-            {term.name}
-          </a>
-        </h2>
-        <div className="text-phi-xs opacity-70">{term.count}件の記事</div>
-      </li>
-    ))}
+  <ul>
+    {terms
+      .toSorted((termA, termB) => termB.count - termA.count)
+      .map((term) => (
+        <IndexRow
+          key={term.href}
+          href={term.href}
+          mark={term.mark}
+          note={
+            <>
+              {term.count}
+              <span className="sr-only">件の記事</span>
+            </>
+          }
+          title={term.name}
+        />
+      ))}
   </ul>
 );
 

@@ -9,7 +9,7 @@ const TagPostPage: FC<Props> = ({ tag, next, post, prev }) => (
     next={next}
     linkPrefix={`/tag/${tag}/posts/`}
     breadcrumbs={[
-      { href: "/tag", label: "タグ一覧" },
+      { href: "/tag", label: "タグ" },
       { href: `/tag/${tag}`, label: tag },
     ]}
   />

@@ -14,7 +14,6 @@ const INDEX_ROW = {
   count: "text-right text-phi-xs font-sans tabular-nums opacity-70",
   date: "flex-none text-phi-xs font-sans tabular-nums opacity-70",
   link: "hover:text-primary transition-colors",
-  mark: "opacity-70",
   row: "items-baseline gap-phi-4 py-phi-3 text-phi-lg font-body",
 } as const;
 
@@ -24,7 +23,7 @@ const INDEX_ROW = {
 const IndexRow: FC<IndexRowProps> = ({ date, href, mark, title }) => (
   <li className={`flex ${INDEX_ROW.row}`}>
     {date !== undefined && <span className={`w-phi-6 ${INDEX_ROW.date}`}>{date}</span>}
-    <Marked mark={mark} markClass={INDEX_ROW.mark}>
+    <Marked mark={mark}>
       <a href={href} className={INDEX_ROW.link}>
         {title}
       </a>

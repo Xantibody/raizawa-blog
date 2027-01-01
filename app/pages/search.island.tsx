@@ -22,7 +22,7 @@ const searchBox = `
   <script type="text/pagefind-template">
     <li class="flex ${INDEX_ROW.row}">
       <div class="${MARKED.row}">
-        <span class="${MARKED.mark} ${INDEX_ROW.mark}"><svg class="mark"><use href="#mark-{{ meta.category }}"></use></svg></span>
+        <span class="${MARKED.mark}"><svg class="mark"><use href="#mark-{{ meta.category }}"></use></svg></span>
         <div class="min-w-0">
           <a class="${INDEX_ROW.link}" href="{{ meta.url | default(url) | safeUrl }}">{{ meta.title }}</a>
           <p class="flex items-baseline gap-phi-3">

@@ -73,6 +73,20 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bun run deploy
 
+      # cfが成功を返しても、読者がページを開けるとは限らない。トップと、パスの順で最後の(いちばん新しい月の)記事を開く。
+      # 配った版が行き渡るまでは新しい記事が404になりうるので、404もやり直す
+      - name: Check that the site opens
+        env:
+          SITE_URL: https://r-aizawa.com
+        run: |
+          post="$(cd dist/client && find posts/20* -name "*.html" | sort | tail -n 1)"
+          test -n "${post}"
+          for path in "" "${post%.html}"; do
+            echo "GET ${SITE_URL}/${path}"
+            curl --fail --silent --show-error --location --output /dev/null --max-time 10 \
+              --retry 5 --retry-delay 3 --retry-all-errors "${SITE_URL}/${path}"
+          done
+
   # 出力をbaseと比べ、変わったページと本文の差分をPRにコメントする
   compare:
     needs: [checks, build-base]

@@ -1,4 +1,5 @@
 @import "tailwindcss" source("../app");
+@import "./motion/motion.css";
 /* <body> のクラスは void.config.ts の head.bodyAttrs に書いてあり、app/ の外にある */
 @source "../void.config.ts";
 /* 組み込みのテーマは出力しない。色は下の自前のテーマ 1 つで決める */

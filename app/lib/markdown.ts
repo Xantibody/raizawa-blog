@@ -8,6 +8,7 @@ import type { HighlighterCore } from "shiki/core";
 import { unified } from "unified";
 import type { Node } from "unist";
 import { visit } from "unist-util-visit";
+import { URL_LINE } from "./link-cards";
 import { SHIKI_THEME, getHighlighter, shikiTransformers } from "./shiki";
 import type { RenderResult, TocItem } from "./toc";
 
@@ -80,10 +81,6 @@ const renderTree = (tree: Node): RenderResult => {
   }
   return { html: rendered.html, toc: flattenToc(rendered.toc) };
 };
-
-// AIDEV-NOTE: remark-link-card-plus only cards a paragraph that holds nothing but a URL, and
-// Posts put text on the line right after one, so each URL line becomes a paragraph of its own
-const URL_LINE = /^<?(https?:\/\/[^\s>]+)>?$/gmu;
 
 const renderMarkdown = async (markdown: string): Promise<RenderResult> => {
   const highlighter = await getHighlighter();

@@ -270,6 +270,14 @@ export default defineConfig({
     // The fonts are split by unicode-range, so as files only the slices a page needs are fetched
     assetsInlineLimit: 0,
   },
+  // Link cards are built from the record in app/lib/link-cards.json, so no build waits on another site.
+  // The alias only reaches into the plugin when Vite bundles it instead of leaving it to Node
+  resolve: {
+    alias: {
+      "open-graph-scraper": resolve(import.meta.dirname, "app/lib/recorded-open-graph.ts"),
+    },
+  },
+  ssr: { noExternal: ["remark-link-card-plus"] },
   // Posts are prose checked by textlint; an oxfmt upgrade must not rewrite 100+ articles
   fmt: { ignorePatterns: ["app/posts/**"] },
   plugins: lazyPlugins(() => [

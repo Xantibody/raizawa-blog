@@ -37,6 +37,21 @@ bun run dev
 bun run build
 ```
 
+## Link cards
+
+記事に 1 行で URL だけを書くとカードになる。新しい URL を書いたら、題・説明・画像を
+`app/lib/link-cards.json` に記録し、記事と一緒にコミットする。記録が無いとテストが落ちる。
+
+```bash
+bun run link-cards
+```
+
+記録済みのページも取り直すときは `--refresh` を付ける。取れなかったページは前の記録が残る。
+
+```bash
+bun run link-cards --refresh
+```
+
 ## Verify
 
 CI と同じ検査をまとめて走らせる。

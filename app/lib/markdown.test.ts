@@ -112,7 +112,7 @@ describe("markdown rendering", () => {
       expect(html).toMatch(/line1<br\s*\/?>\s*line2/u);
     });
 
-    // An .invalid host fails DNS at once, so the card is built without waiting on the network
+    // These hosts have no record in link-cards.json, so the card falls back to the domain name
     it("should turn a URL on its own line into a card and keep the next line as text", async () => {
       const { html } = await renderMarkdown("https://nonexistent.invalid/\nnext line");
       expect(html).toMatch(

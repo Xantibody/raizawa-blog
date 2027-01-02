@@ -1,0 +1,276 @@
+{
+  "http://doc.rust-jp.rs/book-ja/ch12-05-working-with-environment-variables.html": {
+    "description": "",
+    "title": "環境変数を取り扱う - The Rust Programming Language 日本語版"
+  },
+  "https://bun.com/": {
+    "description": "Bundle, install, and run JavaScript & TypeScript — all in Bun. Bun is a fast JavaScript runtime & toolkit with a bundler, test runner, and npm-compatible package manager built in.",
+    "image": "https://bun.com/share_v4.png",
+    "title": "Bun — A fast all-in-one JavaScript runtime"
+  },
+  "https://doc.rust-jp.rs/book-ja/": {
+    "description": "",
+    "title": "The Rust Programming Language 日本語版 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch00-00-introduction.html": {
+    "description": "",
+    "title": "はじめに - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch10-03-lifetime-syntax.html": {
+    "description": "",
+    "title": "ライフタイムで参照を検証する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch11-00-testing.html": {
+    "description": "",
+    "title": "自動テストを書く - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch11-01-writing-tests.html": {
+    "description": "",
+    "title": "テストの記述法 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch11-02-running-tests.html": {
+    "description": "",
+    "title": "テストの実行のされ方を制御する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch11-03-test-organization.html": {
+    "description": "",
+    "title": "テストの体系化 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-00-an-io-project.html": {
+    "description": "",
+    "title": "入出力プロジェクト：コマンドラインプログラムを構築する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-01-accepting-command-line-arguments.html": {
+    "description": "",
+    "title": "コマンドライン引数を受け付ける - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-02-reading-a-file.html": {
+    "description": "",
+    "title": "ファイルを読み込む - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-03-improving-error-handling-and-modularity.html": {
+    "description": "",
+    "title": "リファクタリングしてモジュール性とエラー処理を向上させる - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-04-testing-the-librarys-functionality.html": {
+    "description": "",
+    "title": "テスト駆動開発でライブラリの機能を開発する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-05-working-with-environment-variables.html": {
+    "description": "",
+    "title": "環境変数を取り扱う - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch12-06-writing-to-stderr-instead-of-stdout.html": {
+    "description": "",
+    "title": "標準出力ではなく標準エラーにエラーメッセージを書き込む - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch13-00-functional-features.html": {
+    "description": "",
+    "title": "関数型言語の機能：イテレータとクロージャ - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch13-01-closures.html": {
+    "description": "",
+    "title": "クロージャ：環境をキャプチャする匿名関数 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch13-02-iterators.html": {
+    "description": "",
+    "title": "一連の要素をイテレータで処理する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch13-03-improving-our-io-project.html": {
+    "description": "",
+    "title": "入出力プロジェクトを改善する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch14-00-more-about-cargo.html": {
+    "description": "",
+    "title": "CargoとCrates.ioについてより詳しく - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch14-02-publishing-to-crates-io.html": {
+    "description": "",
+    "title": "Crates.ioにクレートを公開する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch15-01-box.html": {
+    "description": "",
+    "title": "ヒープのデータを指すBox<T>を使用する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch15-02-deref.html": {
+    "description": "",
+    "title": "Derefトレイトでスマートポインタを普通の参照のように扱う - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch15-03-drop.html": {
+    "description": "",
+    "title": "Dropトレイトで片付け時にコードを走らせる - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch15-04-rc.html": {
+    "description": "",
+    "title": "Rc<T>は、参照カウント方式のスマートポインタ - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch15-05-interior-mutability.html": {
+    "description": "",
+    "title": "RefCell<T>と内部可変性パターン - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch15-06-reference-cycles.html": {
+    "description": "",
+    "title": "循環参照は、メモリをリークすることもある - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch16-00-concurrency.html": {
+    "description": "",
+    "title": "恐れるな！並行性 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch16-01-threads.html": {
+    "description": "",
+    "title": "スレッドを使用してコードを同時に走らせる - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch16-02-message-passing.html": {
+    "description": "",
+    "title": "メッセージ受け渡しを使ってスレッド間でデータを転送する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch16-03-shared-state.html": {
+    "description": "",
+    "title": "状態共有並行性 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch16-04-extensible-concurrency-sync-and-send.html": {
+    "description": "",
+    "title": "SyncとSendトレイトで拡張可能な並行性 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch17-00-oop.html": {
+    "description": "",
+    "title": "Rustのオブジェクト指向プログラミング機能 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch17-01-what-is-oo.html": {
+    "description": "",
+    "title": "オブジェクト指向言語の特徴 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch17-02-trait-objects.html": {
+    "description": "",
+    "title": "トレイトオブジェクトで異なる型の値を許容する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch17-03-oo-design-patterns.html": {
+    "description": "",
+    "title": "オブジェクト指向デザインパターンを実装する - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch18-00-patterns.html": {
+    "description": "",
+    "title": "パターンとマッチング - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch18-01-all-the-places-for-patterns.html": {
+    "description": "",
+    "title": "パターンが使用されることのある箇所全部 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch18-02-refutability.html": {
+    "description": "",
+    "title": "論駁可能性：パターンが合致しないかどうか - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch18-03-pattern-syntax.html": {
+    "description": "",
+    "title": "パターン記法 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch19-01-unsafe-rust.html": {
+    "description": "",
+    "title": "Unsafe Rust - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch19-03-advanced-traits.html": {
+    "description": "",
+    "title": "高度なトレイト - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch19-04-advanced-types.html": {
+    "description": "",
+    "title": "高度な型 - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch19-05-advanced-functions-and-closures.html": {
+    "description": "",
+    "title": "高度な関数とクロージャ - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/book-ja/ch19-06-macros.html": {
+    "description": "",
+    "title": "マクロ - The Rust Programming Language 日本語版"
+  },
+  "https://doc.rust-jp.rs/rust-by-example-ja/generics/phantom/testcase_units.html": {
+    "description": "Rust by Example (RBE) is a collection of runnable examples that illustrate various Rust concepts and standard libraries.",
+    "title": "テストケース: 単位を扱う - Rust By Example 日本語版"
+  },
+  "https://doc.rust-lang.org/src/core/slice/iter.rs.html": {
+    "description": "Source of the Rust file `library/core/src/slice/iter.rs`.",
+    "title": "iter.rs - source"
+  },
+  "https://doc.rust-lang.org/stable/std/sync/mpsc/fn.channel.html": {
+    "description": "Creates a new asynchronous channel, returning the sender/receiver halves.",
+    "title": "channel in std::sync::mpsc - Rust"
+  },
+  "https://doc.rust-lang.org/std/cell/struct.RefCell.html": {
+    "description": "A mutable memory location with dynamically checked borrow rules",
+    "title": "RefCell in std::cell - Rust"
+  },
+  "https://doc.rust-lang.org/std/ops/trait.Add.html": {
+    "description": "The addition operator `+`.",
+    "title": "Add in std::ops - Rust"
+  },
+  "https://doc.rust-lang.org/std/slice/struct.Iter.html": {
+    "description": "Immutable slice iterator",
+    "title": "Iter in std::slice - Rust"
+  },
+  "https://doc.rust-lang.org/std/sync/type.LockResult.html": {
+    "description": "A type alias for the result of a lock method which can be poisoned.",
+    "title": "LockResult in std::sync - Rust"
+  },
+  "https://doc.rust-lang.org/std/thread/fn.spawn.html": {
+    "description": "Spawns a new thread, returning a `JoinHandle` for it.",
+    "title": "spawn in std::thread - Rust"
+  },
+  "https://docs.rs/cons/latest/cons/trait.Cons.html": {
+    "description": "A trait implemented by sets which can be used for hash-consing values of type `C` using keys of type `Q`",
+    "title": "Cons in cons - Rust"
+  },
+  "https://github.com/Xantibody/minigrep": {
+    "description": "https://doc.rust-jp.rs/book-ja/ch12-00-an-io-project.html - Xantibody/minigrep",
+    "image": "https://opengraph.githubassets.com/a30dd0048fc82652c7eac9e6b2cba6450336dbec8905fbdf12d298acdfc1a05c/Xantibody/minigrep",
+    "title": "GitHub - Xantibody/minigrep: https://doc.rust-jp.rs/book-ja/ch12-00-an-io-project.html"
+  },
+  "https://github.com/Xantibody/raizawa-blog/pull/32": {
+    "description": "Contribute to Xantibody/raizawa-blog development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/47947c62f354b89da09a222dbcb76bb40ce72c2052c30503263c7c2d5386cb4c/Xantibody/raizawa-blog/pull/32",
+    "title": "Refactor honox by Xantibody · Pull Request #32 · Xantibody/raizawa-blog"
+  },
+  "https://github.com/conao3/leaf.el": {
+    "description": "Flexible, declarative, and modern init.el package configuration - conao3/leaf.el",
+    "image": "https://opengraph.githubassets.com/f267ca85fcc8c235c6cee75315f0b458f814826a8dde662333e47faba01a5b92/conao3/leaf.el",
+    "title": "GitHub - conao3/leaf.el: Flexible, declarative, and modern init.el package configuration"
+  },
+  "https://github.com/honojs/honox": {
+    "description": "HonoX - Hono based meta framework. Contribute to honojs/honox development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/3e4e16fb8e9588af0bfdc43caaf38bdba1c3efe6e31f4a59faafe98d312d9f22/honojs/honox",
+    "title": "GitHub - honojs/honox: HonoX - Hono based meta framework"
+  },
+  "https://highlightjs.org/": {
+    "description": "The Internet's favorite JavaScript syntax highlighter supporting Node.js and the web.",
+    "image": "https://highlightjs.org/opengraph-image.png",
+    "title": "highlight.js"
+  },
+  "https://play.rust-lang.org/?version=stable&mode=debug&edition=2024": {
+    "description": "A browser interface to the Rust compiler to experiment with the language",
+    "title": "Rust Playground"
+  },
+  "https://semver.org/": {
+    "description": "Semantic Versioning spec and website",
+    "title": "Semantic Versioning 2.0.0"
+  },
+  "https://shiki.style/": {
+    "description": "A beautiful yet powerful syntax highlighter",
+    "image": "https://shiki.style/og.png",
+    "title": "Shiki"
+  },
+  "https://shiki.style/packages/markdown-it": {
+    "description": "A beautiful yet powerful syntax highlighter",
+    "image": "https://shiki.style/og.png",
+    "title": "Shiki"
+  },
+  "https://vite.dev/": {
+    "description": "Next Generation Frontend Tooling",
+    "image": "https://vite.dev/og-image.jpg",
+    "title": "Vite"
+  },
+  "https://vitest.dev/": {
+    "description": "Next generation testing framework powered by Vite",
+    "image": "https://vitest.dev/og.jpg",
+    "title": "Vitest"
+  }
+}

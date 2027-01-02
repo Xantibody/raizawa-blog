@@ -7,6 +7,8 @@ const config: KnipConfig = {
     "app/pages/**/*.{ts,tsx}",
     "app/routes/**/*.ts",
     "app/**/*.d.ts",
+    // 差し替え用。vite.config.tsのaliasがopen-graph-scraperの代わりに読む
+    "app/lib/recorded-open-graph.ts",
     "void.config.ts",
     "cloudflare.config.ts",
   ],

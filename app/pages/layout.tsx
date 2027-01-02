@@ -1,3 +1,4 @@
+import pageMotionScript from "virtual:page-motion";
 import type { FC, ReactNode } from "react";
 import { BookOpen, Coffee, Menu, Search, Shapes, Tag } from "lucide-react";
 import { Marked } from "../components/marked";
@@ -33,6 +34,8 @@ const MENU = [
 // The <html>, <head> and <body> around this come from void.config.ts and each page's head()
 const Layout: FC<{ children: ReactNode }> = ({ children }) => (
   <>
+    {/* ページの間の動き。描く前に読まれるように、いちばん上に置く */}
+    <script dangerouslySetInnerHTML={{ __html: pageMotionScript }} />
     <div className="drawer drawer-end">
       <input id={DRAWER_ID} type="checkbox" className="drawer-toggle" />
       {/* 固定ヘッダーの高さ(h-16 = 4rem)を pt-16 で打ち消している。

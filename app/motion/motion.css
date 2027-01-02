@@ -1,0 +1,380 @@
+/* 動きは、いまの画面に着くまでの飾り（docs/direction.md 第 4 節）。このフォルダだけで外せるように、
+   ほかのスタイルとは分けておく。ページの間を動かす宣言だけは void.config.ts にある。「動きを減らす」設定では、どれも動かさない */
+
+:root {
+  /* 行きすぎて戻る。ばねの動きを写した */
+  --ease-give: linear(
+    0,
+    0.0898,
+    0.2906,
+    0.5217,
+    0.7321,
+    0.8962,
+    1.0069,
+    1.0689,
+    1.093,
+    1.0915,
+    1.0756,
+    1.0541,
+    1.0329,
+    1.0155,
+    1.0029,
+    0.9953,
+    0.9917,
+    0.9911,
+    0.9921,
+    0.994,
+    0.9961,
+    0.9979,
+    0.9993,
+    1.0002,
+    1
+  );
+  /* 行きすぎずに止まる */
+  --ease-settle: cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+
+/* ---- ページが替わるとき。どれとどれが同じものかは page-motion.ts が名前で教える ---- */
+
+::view-transition {
+  /* 替わり目に地の色が抜けないように敷く。動いている間も押せる */
+  background: var(--color-base-100);
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-settle);
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.618rem;
+  }
+}
+
+/* 運ばないものは、先に消して、題が着くころに出す */
+::view-transition-old(root) {
+  animation: page-leave 0.12s linear both;
+}
+::view-transition-new(root) {
+  animation: page-arrive 0.35s ease-out 0.25s both;
+}
+
+/* 字は1つずつ運ぶ。行と見出しでは書体が違うので、大きいほうの字を動かし、小さい側の端で入れ替える */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-old(.carried) {
+  animation: page-leave var(--swap, 0.1s) linear var(--swap-at, 0s) both;
+  mix-blend-mode: plus-lighter;
+}
+::view-transition-new(.carried) {
+  animation: swap-in var(--swap, 0.1s) linear var(--swap-at, 0s) both;
+  mix-blend-mode: plus-lighter;
+}
+[data-move="close"] {
+  --swap: 0.15s;
+  --swap-at: 0.3s;
+}
+/* 片方にしかないもの。先に消して、あとから出す */
+::view-transition-old(.carried):only-child {
+  animation: page-leave 0.12s linear both;
+}
+::view-transition-new(.carried):only-child {
+  animation: swap-in 0.2s linear 0.3s both;
+}
+
+/* ヘッダーとメニューは、どのページでも同じ絵。上へ出ていく行は、この下に隠れる */
+::view-transition-group(header) {
+  z-index: 1;
+}
+::view-transition-old(header),
+::view-transition-old(menu) {
+  display: none;
+}
+::view-transition-new(header),
+::view-transition-new(menu) {
+  animation: none;
+}
+/* メニューを開いたまま移ったときは、前のページのヘッダーは下に隠れている */
+::view-transition-new(header):only-child,
+::view-transition-new(menu):only-child {
+  animation: swap-in 0.2s linear 0.3s both;
+}
+::view-transition-group(.carried) {
+  z-index: 2;
+}
+
+/* 押した行より上の行は上へ、下の行は下へ出ていく。戻るときは逆 */
+@keyframes up {
+  45% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -60vh;
+  }
+}
+@keyframes down {
+  45% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 60vh;
+  }
+}
+::view-transition-old(.above) {
+  animation: up 0.5s ease-out both;
+}
+::view-transition-old(.below) {
+  animation: down 0.5s ease-out both;
+}
+@keyframes from-above {
+  from {
+    opacity: 0;
+    translate: 0 -40vh;
+  }
+}
+@keyframes from-below {
+  from {
+    opacity: 0;
+    translate: 0 40vh;
+  }
+}
+::view-transition-new(.above) {
+  animation: from-above 0.45s var(--ease-settle) 0.1s both;
+}
+::view-transition-new(.below) {
+  animation: from-below 0.45s var(--ease-settle) 0.1s both;
+}
+
+/* ページ送り。次へは左へ、前へは右へ流れる */
+@keyframes away {
+  to {
+    opacity: 0;
+    translate: var(--away) 0;
+  }
+}
+[data-move="next"] {
+  --away: -2.618rem;
+  --come: 2.618rem;
+}
+[data-move="previous"] {
+  --away: 2.618rem;
+  --come: -2.618rem;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    translate: var(--come) 0;
+  }
+}
+::view-transition-old(rows) {
+  animation: away 0.12s ease-in both;
+}
+::view-transition-new(rows) {
+  animation: come 0.4s var(--ease-settle) 0.1s both;
+}
+::view-transition-group(here) {
+  animation-timing-function: var(--ease-give);
+}
+
+/* ---- マークを指したとき、押したとき。そのマークらしく返事をする ---- */
+
+@custom-variant answering {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      :is(li:has(a:hover), a:hover, label:hover) & {
+        @slot;
+      }
+    }
+    :is(li:has(a:active), a:active, label:active) & {
+      @slot;
+    }
+    :is(li:has(a:focus-visible), a:focus-visible) & {
+      @slot;
+    }
+  }
+}
+
+.mark {
+  @variant answering {
+    overflow: visible;
+  }
+}
+
+/* 離すと、どこからでもひとりでに戻る */
+.mark,
+.mark > * {
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 0.75s var(--ease-give),
+      rotate 0.75s var(--ease-give);
+  }
+}
+
+@keyframes hop {
+  30% {
+    translate: 0 -2.5px;
+  }
+  60% {
+    translate: 0 0.6px;
+  }
+}
+
+/* 本が開く */
+@keyframes open-book {
+  from {
+    scale: 0.5 1;
+  }
+}
+.lucide-book-open > * {
+  @variant answering {
+    animation: open-book 0.75s var(--ease-give);
+  }
+}
+
+/* 湯気が立つ */
+@keyframes steam {
+  50% {
+    translate: 0 -3px;
+    opacity: 0.2;
+  }
+}
+.lucide-coffee {
+  @variant answering {
+    rotate: -6deg;
+    & > :not(:nth-child(3)) {
+      animation: steam 1s ease-in-out infinite;
+    }
+    & > :nth-child(2) {
+      animation-delay: 0.12s;
+    }
+    & > :nth-child(4) {
+      animation-delay: 0.24s;
+    }
+  }
+}
+
+/* かっこが開く */
+.lucide-code-xml > * {
+  @variant answering {
+    &:nth-child(1) {
+      translate: 2px 0;
+    }
+    &:nth-child(2) {
+      translate: -2px 0;
+    }
+    &:nth-child(3) {
+      rotate: 10deg;
+    }
+  }
+}
+
+/* ボタンを押す */
+.lucide-gamepad-2 {
+  @variant answering {
+    rotate: -10deg;
+    & > :is(:nth-child(3), :nth-child(4)) {
+      animation: hop 0.4s ease-in-out 2;
+    }
+    & > :nth-child(4) {
+      animation-delay: 0.15s;
+    }
+  }
+}
+
+/* 左の点から順にはねる */
+.lucide-message-circle-more > :not(:first-child),
+.lucide-ellipsis > *,
+.lucide-shapes > * {
+  @variant answering {
+    animation: hop 0.5s ease-in-out;
+  }
+}
+.lucide-message-circle-more > :nth-child(3),
+.lucide-ellipsis > :nth-child(1),
+.lucide-shapes > :nth-child(2) {
+  @variant answering {
+    animation-delay: 0.1s;
+  }
+}
+.lucide-message-circle-more > :nth-child(4),
+.lucide-ellipsis > :nth-child(2),
+.lucide-shapes > :nth-child(3) {
+  @variant answering {
+    animation-delay: 0.2s;
+  }
+}
+
+/* 穴を支点に揺れる */
+.lucide-tag {
+  transform-origin: 31% 31%;
+  @variant answering {
+    rotate: -16deg;
+  }
+}
+
+/* 見回す */
+@keyframes look {
+  25% {
+    translate: -2px -1px;
+  }
+  60% {
+    translate: 2px 0.5px;
+  }
+}
+.lucide-search > * {
+  @variant answering {
+    animation: look 0.8s ease-in-out;
+  }
+}
+
+/* 行き先へ寄る */
+.lucide-arrow-right > * {
+  @variant answering {
+    translate: 3px 0;
+  }
+}
+.lucide-arrow-left > * {
+  @variant answering {
+    translate: -3px 0;
+  }
+}
+
+/* 上の線から順に引き直す */
+@keyframes rule {
+  from {
+    scale: 0 1;
+  }
+}
+.lucide-menu > * {
+  transform-origin: left;
+  @variant answering {
+    animation: rule 0.4s ease-out backwards;
+    &:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+  }
+}
+
+/* 会社のロゴは形を変えず、少し傾く */
+.mark:not(.lucide) {
+  @variant answering {
+    rotate: -10deg;
+  }
+}

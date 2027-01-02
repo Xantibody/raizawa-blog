@@ -5,6 +5,7 @@ import { INDEX_ROW } from "../components/index-row";
 import { MARKED } from "../components/marked";
 import { CategoryMark } from "../components/marks";
 import { PageHeader } from "../components/page-header";
+import { FIRST_VIEW_ID } from "../lib/config";
 import { getCategories } from "../lib/posts";
 
 // Pagefind Component UI assets are generated into /pagefind/ by the post-build
@@ -48,7 +49,11 @@ const Search: FC = () => (
       ))}
     </svg>
     {/* 検索欄も地の上に直接置く。箱は並びを見せるだけで、読む助けにならない */}
-    <main className="search" dangerouslySetInnerHTML={{ __html: searchBox }}></main>
+    <main
+      id={FIRST_VIEW_ID}
+      className="search"
+      dangerouslySetInnerHTML={{ __html: searchBox }}
+    ></main>
   </Container>
 );
 

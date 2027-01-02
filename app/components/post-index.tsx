@@ -1,4 +1,5 @@
 import type { FC, ReactNode } from "react";
+import { FIRST_VIEW_ID } from "../lib/config";
 import type { Page } from "../lib/pagination";
 import type { PostMeta } from "../lib/posts";
 import { Container } from "./container";
@@ -23,7 +24,7 @@ const PostIndex: FC<PostIndexProps> = ({
 }) => (
   <Container>
     {header}
-    <main>
+    <main id={FIRST_VIEW_ID}>
       <PostList posts={posts} linkPrefix={linkPrefix} showCategory={showCategory} />
       <Pagination basePath={basePath} currentPage={currentPage} totalPages={totalPages} />
     </main>

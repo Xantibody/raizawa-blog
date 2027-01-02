@@ -9,6 +9,8 @@ const config: KnipConfig = {
     "app/**/*.d.ts",
     // 差し替え用。vite.config.tsのaliasがopen-graph-scraperの代わりに読む
     "app/lib/recorded-open-graph.ts",
+    // 動きのスクリプト。virtual:page-motion として束ねられる（vite.config.ts）
+    "app/motion/page-motion.ts",
     "void.config.ts",
     "cloudflare.config.ts",
   ],

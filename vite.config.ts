@@ -6,6 +6,7 @@ import { voidReact } from "@void/react/plugin";
 import { voidPlugin } from "void";
 import { emitRoutesPlugin } from "./app/lib/vite-plugin-emit-routes";
 import { gitTimestampsPlugin } from "./app/lib/vite-plugin-git-timestamps";
+import { inlineScriptPlugin } from "./app/lib/vite-plugin-inline-script";
 
 // Moved from .oxlintrc.jsonc by `vp migrate`. Comments are carried over by hand
 const lint: OxlintConfig = {
@@ -276,6 +277,7 @@ export default defineConfig({
     voidReact(),
     tailwindcss(),
     gitTimestampsPlugin(resolve(import.meta.dirname, "app/posts")),
+    inlineScriptPlugin("virtual:page-motion", "app/motion/page-motion.ts"),
     emitRoutesPlugin([
       "/feed.xml",
       "/sitemap.xml",

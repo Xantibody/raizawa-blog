@@ -7,6 +7,8 @@ const config: KnipConfig = {
     "app/pages/**/*.{ts,tsx}",
     "app/routes/**/*.ts",
     "app/**/*.d.ts",
+    // 動きのスクリプト。virtual:page-motion として束ねられる（vite.config.ts）
+    "app/motion/page-motion.ts",
     "void.config.ts",
     "cloudflare.config.ts",
   ],

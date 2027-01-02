@@ -3,7 +3,7 @@ import { BookOpen, Coffee } from "lucide-react";
 import { Container } from "../components/container";
 import { MARKED, Marked } from "../components/marked";
 import { Logo } from "../components/marks";
-import { COFFEE_URL } from "../lib/config";
+import { COFFEE_URL, FIRST_VIEW_ID } from "../lib/config";
 import { PROFILE_AGE, PROFILE_HANDLE, PROFILE_IDS, PROFILE_NAME } from "../lib/profile";
 
 // 左の列に項目の名前かマーク、右の列に中身。左は右端、右は左端をそろえて、写真の横の
@@ -52,7 +52,7 @@ const LinkRow: FC<{ href: string; mark: ReactNode; name: string; site: string }>
 // 本人のこと・自分のサイト・外のアカウントの 3 つに、間をあけて分ける（近接）。
 const Home: FC = () => (
   <Container>
-    <main data-home className="flex flex-col gap-phi-5">
+    <main id={FIRST_VIEW_ID} data-home className="flex flex-col gap-phi-5">
       <header className="flex items-center gap-phi-3">
         {/* GitHub のアイコンと同じ写真。import した画像は配布物に入らないので public/ に置く。
             すぐ横に名前があるので、読み上げでは飛ばす */}

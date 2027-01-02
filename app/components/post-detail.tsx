@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import { FIRST_VIEW_ID } from "../lib/config";
 import { splitDate } from "../lib/date";
 import type { Post, PostMeta } from "../lib/posts";
 import { Breadcrumbs } from "./breadcrumbs";
@@ -76,7 +77,7 @@ const PostNav: FC<{
 // The title and the body are one article, so a rule separates them instead of two boxes.
 // タイトルは本文の h2 (phi-2xl) より一段大きくする（コントラスト）
 const PostHeader: FC<{ meta: PostMeta }> = ({ meta }) => (
-  <header className="mb-phi-5 pb-phi-5 border-b border-base-300">
+  <header id={FIRST_VIEW_ID} className="mb-phi-5 pb-phi-5 border-b border-base-300">
     <h1 className="text-phi-3xl font-heading mb-phi-1">{meta.title}</h1>
     <MetaLine meta={meta} showUpdated />
     <TagList tags={meta.tags} />
